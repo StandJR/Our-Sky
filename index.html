@@ -1275,6 +1275,190 @@ dialog::backdrop{background:rgba(0,5,13,.8);backdrop-filter:blur(16px)}
 @media(prefers-reduced-motion:reduce){
   #privateScreen:before,#privateScreen:after{animation:none!important}
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   OUR SKY — TOTAL CINEMATIC REDESIGN
+   Visual layer only. No data, DOM content, star positions or handlers changed.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --cream:#f4f5ff;--gold:#d9c7ff;--mist:rgba(218,224,246,.68);
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-body:"Manrope",system-ui,sans-serif;
+}
+html,body{width:100%;min-height:100%;margin:0;background:#050713;color:var(--cream)}
+body{padding:0!important;overflow:hidden;background:#050713}
+.sky{
+  position:fixed;inset:-2%;z-index:0;transform:scale(1.02);
+  background:
+    linear-gradient(180deg,rgba(3,5,17,.52),rgba(4,7,20,.12) 36%,rgba(4,6,17,.34) 70%,rgba(3,5,14,.82)),
+    radial-gradient(ellipse at 50% 42%,rgba(116,99,180,.20),transparent 58%),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90") center 48%/cover no-repeat,
+    #050713;
+  filter:saturate(.92) contrast(1.1);
+}
+.sky:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 38%,rgba(100,129,202,.16),transparent 32%),
+    radial-gradient(ellipse at 82% 62%,rgba(171,105,190,.14),transparent 34%),
+    linear-gradient(90deg,rgba(2,4,14,.42),transparent 23%,transparent 77%,rgba(2,4,14,.42));
+  animation:sky-breath 24s ease-in-out infinite alternate;
+}
+.sky:after{
+  content:"";position:absolute;left:-20%;right:-20%;bottom:-30%;height:60%;
+  background:radial-gradient(ellipse at 50% 0%,rgba(112,148,207,.19),transparent 65%);
+  filter:blur(38px);pointer-events:none;
+}
+@keyframes sky-breath{from{opacity:.65;transform:scale(1)}to{opacity:1;transform:scale(1.05)}}
+#bg{opacity:.34!important;mix-blend-mode:screen;z-index:0}
+.app#app{
+  position:relative;z-index:1;isolation:isolate;
+  width:100%;max-width:1240px;height:100vh;height:100svh;min-height:0;
+  margin:0 auto;padding: max(104px,calc(env(safe-area-inset-top) + 82px)) clamp(14px,3vw,38px) max(12px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:0;overflow:hidden;
+}
+.app>header{
+  flex:none;position:relative;text-align:center;padding:8px 8px 14px!important;
+  border:0!important;background:none!important;
+  text-shadow:0 8px 32px rgba(0,0,0,.55);
+}
+.app>header:before{
+  content:"A UNIVERSE MADE OF MEMORIES";display:block;margin:0 0 9px;
+  color:rgba(211,203,244,.78);font:700 8px/1.5 var(--font-body);
+  letter-spacing:.38em;
+}
+.app h1{
+  margin:0;color:#faf7ff!important;
+  font:400 clamp(49px,10vw,84px)/.82 var(--font-display)!important;
+  letter-spacing:-.035em;text-shadow:0 0 34px rgba(191,171,255,.26),0 10px 38px rgba(0,0,0,.7);
+}
+.since{
+  margin:12px 0 0!important;color:rgba(228,224,245,.68)!important;
+  font:600 9px/1.5 var(--font-body)!important;letter-spacing:.25em!important;text-transform:uppercase;
+}
+.count{
+  display:flex;align-items:baseline;justify-content:center;gap:10px;
+  width:max-content;margin:12px auto 0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+}
+.count:before,.count:after{content:"";display:block;width:clamp(20px,5vw,56px);height:1px;background:linear-gradient(90deg,transparent,rgba(202,188,245,.72))}
+.count:after{transform:scaleX(-1)}
+.count b{color:#e9e0ff!important;font:400 clamp(34px,7vw,50px)/.9 var(--font-display)!important;text-shadow:0 0 22px rgba(189,163,255,.38)}
+.count span{color:rgba(241,236,255,.9)!important;font:400 18px/1 var(--font-display)!important}
+.detail{margin:7px 0 0!important;color:rgba(218,218,241,.48)!important;font:500 9px/1.5 var(--font-body)!important;letter-spacing:.16em!important}
+.field#field{
+  position:relative;isolation:isolate;flex:1 1 auto;min-height:80px;width:100%;
+  overflow:hidden;touch-action:manipulation;
+}
+.field#field:before{
+  content:"";position:absolute;inset:4% 3%;z-index:-1;pointer-events:none;border-radius:50%;
+  border:1px solid rgba(215,204,255,.075);
+  background:radial-gradient(ellipse at 50% 50%,rgba(134,119,193,.10),transparent 68%);
+  box-shadow:inset 0 0 100px rgba(127,112,190,.045),0 0 90px rgba(101,113,177,.05);
+}
+#field .star{filter:drop-shadow(0 0 12px var(--star-glow)) drop-shadow(0 0 26px rgba(166,153,235,.14))}
+#field .star i{
+  background:#fff!important;
+  box-shadow:0 0 2px 1px #fff,0 0 10px 4px var(--star-glow),0 0 30px 11px rgba(179,168,255,.19)!important;
+}
+#field .star-date{
+  color:rgba(239,235,255,.82)!important;font:600 8px/1.4 var(--font-body)!important;
+  letter-spacing:.14em!important;text-shadow:0 2px 12px #050713,0 0 7px #050713!important;
+}
+#field .star.first{--star-color:#f2e4ff;--star-glow:rgba(220,191,255,.94)}
+#field .star.first i{box-shadow:0 0 3px 1px #fff,0 0 15px 6px rgba(218,192,255,.82),0 0 44px 16px rgba(159,128,230,.3)!important}
+.dock#dock{
+  position:relative;z-index:4;flex:none;align-self:center;
+  width:min(100%,900px);max-height:30svh;overflow-y:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  margin:8px auto 0!important;padding:13px 13px max(12px,env(safe-area-inset-bottom))!important;
+  border:1px solid rgba(220,211,255,.20)!important;border-radius:25px!important;
+  background:linear-gradient(145deg,rgba(12,17,37,.78),rgba(7,10,25,.88))!important;
+  box-shadow:0 18px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10)!important;
+  backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%);
+  scrollbar-width:none;
+}
+.dock#dock::-webkit-scrollbar{display:none}
+.dock .add{
+  flex:none;width:53px!important;height:53px!important;border-radius:50%!important;
+  border:1px solid rgba(241,229,255,.75)!important;
+  background:radial-gradient(circle at 34% 25%,#fff 0%,#e5d5ff 35%,#9b85d0 100%)!important;
+  color:#171128!important;box-shadow:0 0 0 7px rgba(197,172,255,.09),0 0 34px rgba(177,145,255,.4),inset 0 1px 0 #fff!important;
+}
+.dock .add svg{width:23px!important;height:23px!important}
+.dock>span{
+  color:rgba(231,223,255,.78)!important;font:700 8px/1.2 var(--font-body)!important;
+  letter-spacing:.27em!important;text-transform:uppercase;
+}
+.sky-tools{
+  display:flex!important;justify-content:center;align-items:center;flex-wrap:wrap;
+  width:100%;gap:7px!important;padding:4px 0 0!important;
+}
+.sky-tools .btn,.dock>#messagesBtn{
+  min-height:35px!important;padding:8px 12px!important;
+  border:1px solid rgba(211,204,246,.18)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.055)!important;color:rgba(241,237,255,.88)!important;
+  font:600 9px/1.2 var(--font-body)!important;letter-spacing:.035em!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+  transition:transform .2s,background .2s,border-color .2s;
+}
+.sky-tools .btn:active,.dock>#messagesBtn:active{transform:scale(.96)}
+#privateStarsBtn{background:linear-gradient(110deg,rgba(154,121,210,.23),rgba(106,122,193,.18))!important;border-color:rgba(211,190,255,.34)!important;color:#f0e6ff!important}
+#randomStarBtn{border-color:rgba(230,205,255,.30)!important}
+#messagesBtn{margin-top:2px}
+button:focus-visible{outline:2px solid rgba(224,210,255,.9);outline-offset:3px}
+dialog{
+  border:1px solid rgba(216,205,255,.22)!important;border-radius:26px!important;
+  background:linear-gradient(155deg,rgba(19,23,46,.98),rgba(7,10,24,.99))!important;
+  color:#f3efff!important;box-shadow:0 30px 100px rgba(0,0,0,.65)!important;
+  backdrop-filter:blur(28px);
+}
+dialog::backdrop{background:rgba(2,4,13,.72);backdrop-filter:blur(9px)}
+.close{background:rgba(255,255,255,.08)!important;border:1px solid rgba(220,210,255,.16)!important;color:#f4efff!important}
+.card-date{color:#c8b4f3!important}
+.card-photo{position:relative;z-index:1}
+#privateScreen.private-screen{
+  isolation:isolate;z-index:6;
+  padding:max(104px,calc(env(safe-area-inset-top) + 82px)) max(15px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));
+  background:
+    linear-gradient(180deg,rgba(9,6,24,.55),rgba(16,10,35,.12) 44%,rgba(5,6,19,.55)),
+    radial-gradient(ellipse at 50% 54%,rgba(157,111,205,.18),transparent 60%),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90") center 48%/cover no-repeat,#080716;
+}
+#privateScreen:before{
+  inset:0;opacity:1;filter:none;animation:none;
+  background:linear-gradient(90deg,rgba(4,4,17,.38),transparent 24%,transparent 76%,rgba(4,4,17,.38)),linear-gradient(180deg,rgba(4,4,17,.25),transparent 30%,transparent 75%,rgba(4,4,17,.4));
+}
+#privateScreen:after{opacity:.55;filter:blur(38px);animation:none}
+#privateScreen>*{z-index:1}
+#privateScreen .private-screen-head{padding:clamp(10px,2.5vh,24px) 0 8px}
+#privateScreen .private-screen-head h2{font-size:clamp(48px,10vw,78px);line-height:.88;color:#fbf7ff;text-shadow:0 0 32px rgba(193,155,239,.3),0 8px 36px rgba(0,0,0,.62)}
+#privateField.private-field{flex:1;min-height:80px;margin-top:6px}
+#privateField .secret-star i{box-shadow:0 0 3px 1px #fff,0 0 14px 5px rgba(211,184,255,.85),0 0 40px 15px rgba(152,122,218,.34)!important}
+#privateField .secret-star .star-date{color:rgba(244,235,255,.9);font:600 8px/1.4 var(--font-body);letter-spacing:.14em}
+#privateScreen .private-back{background:rgba(9,12,29,.56);border-color:rgba(223,211,255,.25);color:#f3edff;backdrop-filter:blur(16px)}
+#privateScreen .private-top small{color:rgba(231,218,255,.75)}
+@media(max-height:740px){
+  .app#app,#privateScreen.private-screen{padding-top:max(88px,calc(env(safe-area-inset-top) + 68px))}
+  .app>header{padding-bottom:8px!important}
+  .app h1{font-size:clamp(44px,9vw,68px)!important}
+  .dock#dock{max-height:32svh;padding-top:9px!important;gap:6px}
+  .dock .add{width:46px!important;height:46px!important}
+}
+@media(min-width:760px){
+  .app#app{padding-top:clamp(34px,6vh,76px)}
+  #privateScreen.private-screen{padding-top:clamp(34px,6vh,76px)}
+  .app>header{padding-bottom:22px!important}
+  .dock#dock{max-height:27svh}
+}
+@media(max-width:430px){
+  .app#app{padding-left:10px;padding-right:10px}
+  .app h1{font-size:clamp(48px,12vw,65px)!important}
+  .dock#dock{border-radius:22px!important;padding-left:9px!important;padding-right:9px!important}
+  .sky-tools{gap:6px!important}
+  .sky-tools .btn,.dock>#messagesBtn{min-height:33px!important;padding:7px 10px!important;font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.sky:before{animation:none!important}.sky-tools .btn,.add{transition:none!important}}
 </style>
 </head>
 <body>
