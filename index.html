@@ -1199,6 +1199,10 @@ dialog::backdrop{background:rgba(0,5,13,.8);backdrop-filter:blur(16px)}
 }
 @media(prefers-reduced-motion:reduce){.add,.sky-tools .btn{transition:none!important}}
 
+
+.card-photo{display:block;width:100%;min-width:0;position:relative;z-index:1;overflow:visible}
+.card-photo img,.card-photo video{display:block!important;width:100%!important;height:auto;max-height:min(58vh,520px)!important;object-fit:contain!important;visibility:visible!important;opacity:1!important}
+.media-load-error{margin:10px 0;padding:12px 14px;border:1px solid rgba(190,220,235,.18);border-radius:12px;background:rgba(255,255,255,.045);color:rgba(225,239,245,.72);font-size:12px}
 </style>
 </head>
 <body>
@@ -1578,9 +1582,14 @@ dialog::backdrop{background:rgba(0,5,13,.8);backdrop-filter:blur(16px)}
 
   const isVideoPath = (path) => /\.(mp4|mov|m4v|webm)$/i.test(String(path || ""));
   const attachMedia = async (box, path, alt) => {
+    const showMediaError = () => {
+      if (box.querySelector(".media-load-error")) return;
+      const note = h("p", { class: "media-load-error", text: "Не удалось загрузить фотографию. Попробуй открыть звезду ещё раз." });
+      box.append(note);
+    };
     try {
       const { data, error } = await sb.functions.invoke("get-star-photo", { body: { path } });
-      if (error || !data || !data.url) return;
+      if (error || !data || !data.url) { showMediaError(); return; }
       if (isVideoPath(path)) {
         const video = h("video", { controls: true, playsinline: true, preload: "metadata", "aria-label": alt });
         video.autoplay = false;
@@ -1588,15 +1597,18 @@ dialog::backdrop{background:rgba(0,5,13,.8);backdrop-filter:blur(16px)}
         video.muted = false;
         video.volume = 1;
         video.addEventListener("loadedmetadata", () => video.pause(), { once: true });
-        video.src = data.url;
+        video.addEventListener("error", showMediaError, { once: true });
         box.append(video);
+        video.src = data.url;
       } else {
         const img = new Image();
         img.alt = alt;
-        img.onload = () => box.append(img);
+        img.decoding = "async";
+        img.addEventListener("error", showMediaError, { once: true });
+        box.append(img);
         img.src = data.url;
       }
-    } catch (_) { /* медиа просто не покажется */ }
+    } catch (_) { showMediaError(); }
   };
 
   async function openMessagesPanel() {
