@@ -1044,6 +1044,161 @@ dialog::backdrop{background:rgba(0,3,10,.78);backdrop-filter:blur(14px)}
 @media(min-width:760px){.app>header{padding-top:5vh}.field{max-width:1280px;width:100%;margin:0 auto}.dock{margin-bottom:16px}}
 @media(prefers-reduced-motion:reduce){.sky:before,.sky:after{animation:none!important}}
 
+
+
+/* ── НОВОЕ НЕБО · cinematic deep-space visual only ── */
+:root{
+  --sky-top:#030711;--sky-mid:#071426;--sky-low:#0a1b2b;
+  --cream:#f3f7ff;--gold:#c6e8f0;--mist:rgba(203,222,238,.68);
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-body:"Manrope",system-ui,sans-serif;
+}
+html,body{background:#030711}
+body{isolation:isolate}
+.sky{
+  background:
+    radial-gradient(ellipse at 50% 108%,rgba(24,104,133,.34),transparent 48%),
+    linear-gradient(180deg,rgba(2,7,17,.28),rgba(3,9,20,.08) 34%,rgba(2,8,18,.65) 100%),
+    url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=2600&q=90") center 48%/cover no-repeat,
+    #030711;
+  transform:scale(1.035);
+  filter:saturate(.9) contrast(1.08);
+}
+.sky:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 48%,transparent 20%,rgba(1,5,14,.25) 72%,rgba(1,4,11,.8) 100%),
+    linear-gradient(90deg,rgba(1,5,13,.4),transparent 24%,transparent 76%,rgba(1,5,13,.4));
+}
+.sky:after{
+  content:"";position:absolute;inset:auto -15% -30% -15%;height:58%;
+  border-radius:50% 50% 0 0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(61,155,180,.16),rgba(15,51,78,.12) 34%,transparent 72%);
+  filter:blur(30px);pointer-events:none;
+}
+#bg{opacity:.62;mix-blend-mode:screen}
+.app{width:100%;max-width:1500px;margin:0 auto;padding:0 clamp(12px,3vw,42px)}
+.app>header{
+  position:relative;padding:clamp(23px,5vh,58px) 18px 12px;
+  text-shadow:0 4px 35px rgba(0,0,0,.5);
+}
+.app>header:before{
+  content:"THE SKY WE SHARE";display:block;margin:0 auto 13px;
+  color:rgba(184,225,238,.78);font:700 8px/1.4 var(--font-body);
+  letter-spacing:.48em;text-transform:uppercase;
+}
+.app h1{
+  color:#f4f8fb;font:400 clamp(54px,9vw,94px)/.83 var(--font-display);
+  letter-spacing:.012em;text-shadow:0 0 24px rgba(138,207,232,.18),0 8px 38px rgba(0,0,0,.6);
+}
+.since{
+  margin-top:18px;color:rgba(211,229,239,.7);
+  font:600 9px/1.5 var(--font-body);letter-spacing:.24em;text-transform:uppercase;
+}
+.count{margin:19px auto 0;gap:12px}
+.count:before,.count:after{
+  content:"";display:block;width:clamp(22px,5vw,66px);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(156,218,235,.72));
+}
+.count:after{transform:scaleX(-1)}
+.count b{
+  color:#d5f1f7;font:400 clamp(45px,7vw,68px)/.85 var(--font-display);
+  text-shadow:0 0 26px rgba(109,202,229,.34);
+}
+.count span{color:#d7eaf0;font:400 22px/1 var(--font-display)}
+.detail{margin-top:8px;color:rgba(203,224,234,.57);font-size:9px;letter-spacing:.16em}
+.field{
+  position:relative;isolation:isolate;overflow:visible;
+  margin:clamp(5px,1.5vh,18px) auto 12px;width:100%;max-width:1380px;
+}
+.field:before{
+  content:"";position:absolute;z-index:-1;inset:2% 1.5%;
+  border:1px solid rgba(170,220,238,.075);border-radius:48% 48% 42% 42%/24% 24% 18% 18%;
+  background:
+    radial-gradient(ellipse at 50% 52%,rgba(44,131,159,.095),transparent 56%),
+    radial-gradient(ellipse at 50% 100%,rgba(26,82,111,.13),transparent 50%);
+  box-shadow:inset 0 0 70px rgba(54,141,169,.045),0 0 80px rgba(0,0,0,.12);
+  pointer-events:none;
+}
+.field:after{
+  content:"";position:absolute;z-index:-1;left:50%;top:50%;
+  width:min(76vw,780px);height:min(76vw,780px);max-height:92%;
+  transform:translate(-50%,-50%);border:1px solid rgba(181,224,238,.055);
+  border-radius:50%;box-shadow:0 0 0 28px rgba(181,224,238,.012),0 0 0 74px rgba(181,224,238,.009);
+  pointer-events:none;
+}
+.star{filter:drop-shadow(0 0 9px var(--star-glow)) drop-shadow(0 0 18px rgba(119,207,232,.18))}
+.star i{
+  background:#f4fbff;
+  box-shadow:0 0 2px 1px #fff,0 0 9px 4px var(--star-glow),0 0 25px 9px rgba(122,208,234,.2);
+}
+.star i:before{height:42px;opacity:.28;background:linear-gradient(180deg,transparent,rgba(187,234,246,.7) 45%,#fff 50%,rgba(187,234,246,.7) 55%,transparent)}
+.star-date{color:rgba(227,243,248,.76);text-shadow:0 2px 12px #020711,0 0 7px #020711}
+.star.first{--star-color:#e5f9ff;--star-glow:rgba(132,225,246,.75);filter:drop-shadow(0 0 16px rgba(117,217,242,.75))}
+.star.first i{box-shadow:0 0 3px 1px #fff,0 0 15px 6px rgba(165,234,248,.66),0 0 42px 15px rgba(84,192,224,.25)}
+.star.first .star-date{color:#c9f1f7}
+.dock{
+  position:relative;z-index:3;width:min(100%,980px);margin:0 auto max(10px,env(safe-area-inset-bottom,0px));
+  padding:15px 18px max(13px,env(safe-area-inset-bottom,0px));
+  gap:9px;border:1px solid rgba(189,226,239,.18);border-radius:26px;
+  background:linear-gradient(135deg,rgba(14,31,48,.76),rgba(5,14,27,.8));
+  box-shadow:0 22px 80px rgba(0,0,0,.48),inset 0 1px rgba(235,250,255,.1),0 0 45px rgba(62,152,181,.07);
+  backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%);
+}
+.add{
+  width:54px;height:54px;border:1px solid rgba(202,241,249,.72);
+  background:radial-gradient(circle at 34% 24%,#f5ffff,#a6dce8 48%,#397d98 100%);
+  color:#09202b;box-shadow:0 0 0 6px rgba(133,214,232,.08),0 8px 32px rgba(70,177,205,.28),inset 0 1px rgba(255,255,255,.9);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+@media(hover:hover){.add:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 0 0 8px rgba(133,214,232,.1),0 12px 40px rgba(70,177,205,.38)}}
+.dock>span{color:rgba(206,235,242,.8);font:700 8px/1.4 var(--font-body);letter-spacing:.25em;text-transform:uppercase}
+.sky-tools{gap:8px;padding-top:7px}
+.sky-tools .btn,.dock>#messagesBtn{
+  min-height:36px;padding:8px 14px;border:1px solid rgba(187,225,238,.17);
+  border-radius:999px;background:rgba(215,243,250,.045);color:rgba(228,244,248,.9);
+  font:600 9px/1.2 var(--font-body);letter-spacing:.035em;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+@media(hover:hover){.sky-tools .btn:hover,.dock>#messagesBtn:hover{background:rgba(143,211,229,.13);border-color:rgba(187,225,238,.38);transform:translateY(-1px)}}
+#privateStarsBtn{border-color:rgba(194,169,237,.32);background:rgba(120,93,165,.16);color:#e9e1ff}
+#messagesBtn{border-color:rgba(187,225,238,.18);background:rgba(215,243,250,.045);color:#e4f4f8}
+dialog{
+  border:1px solid rgba(178,222,237,.2);border-radius:28px 28px 0 0;
+  background:radial-gradient(ellipse at 80% 0%,rgba(69,151,177,.17),transparent 48%),linear-gradient(155deg,#14283a,#071421);
+  color:#eef8fa;box-shadow:0 -24px 90px rgba(0,0,0,.62);
+}
+dialog::backdrop{background:rgba(0,5,13,.8);backdrop-filter:blur(16px)}
+.card-title{color:#effaff}
+.card-date{color:#a9e3ef}
+.card-text{color:rgba(232,245,248,.9)}
+.gate{background:radial-gradient(ellipse at 50% 44%,rgba(37,111,143,.25),transparent 50%),rgba(2,7,16,.97)}
+.gate h2{color:#effaff;text-shadow:0 0 38px rgba(109,203,229,.4)}
+.private-screen{background:radial-gradient(ellipse at 50% 25%,rgba(111,92,151,.25),transparent 46%),linear-gradient(160deg,#111324,#21172c 55%,#080d19)}
+@media(max-width:600px){
+  .app{padding:0 8px}
+  .app>header{padding:clamp(19px,3.7vh,34px) 8px 8px}
+  .app>header:before{font-size:7px;letter-spacing:.34em;margin-bottom:12px}
+  .app h1{font-size:clamp(55px,14vw,76px)}
+  .since{margin-top:13px;font-size:8px;letter-spacing:.17em}
+  .count{margin-top:15px}
+  .count b{font-size:54px}
+  .detail{font-size:8px}
+  .field{margin-top:5px}
+  .field:before{inset:2% 0;border-radius:46% 46% 40% 40%/18% 18% 15% 15%}
+  .field:after{width:90vw;height:90vw;max-height:80%}
+  .dock{width:100%;padding:12px 9px max(10px,env(safe-area-inset-bottom,0px));border-radius:22px;gap:7px}
+  .add{width:48px;height:48px}
+  .sky-tools{gap:5px}
+  .sky-tools .btn,.dock>#messagesBtn{min-height:33px;padding:7px 10px;font-size:8px}
+}
+@media(min-width:760px){
+  .app>header{padding-top:clamp(30px,5vh,60px)}
+  .field{max-width:1380px}
+  .dock{margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){.add,.sky-tools .btn{transition:none!important}}
+
 </style>
 </head>
 <body>
