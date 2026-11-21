@@ -1203,6 +1203,78 @@ dialog::backdrop{background:rgba(0,5,13,.8);backdrop-filter:blur(16px)}
 .card-photo{display:block;width:100%;min-width:0;position:relative;z-index:1;overflow:visible}
 .card-photo img,.card-photo video{display:block!important;width:100%!important;height:auto;max-height:min(58vh,520px)!important;object-fit:contain!important;visibility:visible!important;opacity:1!important}
 .media-load-error{margin:10px 0;padding:12px 14px;border:1px solid rgba(190,220,235,.18);border-radius:12px;background:rgba(255,255,255,.045);color:rgba(225,239,245,.72);font-size:12px}
+
+/* SECRET SKY — cinematic photographic treatment, presentation only */
+#privateScreen.private-screen{
+  isolation:isolate;
+  padding: max(14px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));
+  color:#f4efff;
+  background:
+    linear-gradient(180deg,rgba(8,7,22,.48) 0%,rgba(13,10,31,.16) 38%,rgba(5,7,20,.56) 100%),
+    radial-gradient(ellipse at 50% 55%,rgba(119,89,173,.22),transparent 62%),
+    url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=2600&q=90") center 48%/cover no-repeat,
+    #070817;
+}
+#privateScreen:before{
+  inset:0;opacity:1;filter:none;animation:none;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(169,132,221,.14),transparent 48%),
+    linear-gradient(90deg,rgba(5,7,18,.38),transparent 22%,transparent 78%,rgba(5,7,18,.38)),
+    linear-gradient(180deg,rgba(5,6,18,.30),transparent 24%,transparent 72%,rgba(5,6,18,.42));
+}
+#privateScreen:after{
+  inset:auto -20% -24%;height:52%;opacity:.7;filter:blur(38px);animation:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(140,110,197,.24),rgba(57,65,119,.10) 42%,transparent 72%);
+}
+#privateScreen>*{z-index:1}
+#privateScreen .private-top{min-height:42px}
+#privateScreen .private-back{
+  padding:10px 16px;border-color:rgba(220,207,255,.22);
+  background:rgba(9,12,28,.46);color:#f3edff;
+  box-shadow:0 8px 28px rgba(0,0,0,.18);backdrop-filter:blur(18px);
+}
+#privateScreen .private-top small{
+  color:rgba(224,214,247,.68);font-size:9px;letter-spacing:.28em;
+}
+#privateScreen .private-screen-head{padding:clamp(28px,6vh,66px) 0 10px;text-shadow:0 5px 28px rgba(0,0,0,.55)}
+#privateScreen .private-screen-head .private-kicker{
+  margin:0 0 13px;color:rgba(218,199,245,.82);
+  font:600 9px/1.5 var(--font-body);letter-spacing:.34em;text-transform:uppercase;
+}
+#privateScreen .private-screen-head h2{
+  color:#f6f0ff;font:400 clamp(48px,10vw,82px)/.9 var(--font-display);
+  letter-spacing:-.025em;text-shadow:0 0 34px rgba(184,151,231,.22),0 8px 36px rgba(0,0,0,.62);
+}
+#privateScreen .private-screen-head>p:last-child{
+  margin:14px 0 0;color:rgba(226,216,241,.72);
+  font:500 10px/1.6 var(--font-body);letter-spacing:.12em;
+}
+#privateField.private-field{
+  margin-top:8px;min-height:0;padding:12px 2px 26px;
+}
+#privateField:before{
+  content:"";position:absolute;left:50%;top:50%;width:min(86vw,620px);aspect-ratio:1;
+  transform:translate(-50%,-50%);border:1px solid rgba(213,198,247,.075);
+  border-radius:50%;box-shadow:0 0 90px rgba(120,103,178,.055),inset 0 0 80px rgba(120,103,178,.035);
+  pointer-events:none;
+}
+#privateField .secret-star{--star-color:#f4eaff;--star-glow:rgba(199,169,255,.9);filter:drop-shadow(0 0 12px rgba(179,151,236,.42))}
+#privateField .secret-star i{
+  box-shadow:0 0 3px 1px rgba(255,255,255,.98),0 0 12px 5px rgba(208,185,255,.78),0 0 34px 13px rgba(145,119,210,.36);
+}
+#privateField .secret-star .star-date{
+  color:rgba(242,234,255,.88);font:600 9px/1.4 var(--font-body);
+  letter-spacing:.12em;text-shadow:0 2px 12px #070817,0 0 8px #070817;
+}
+#privateScreen .private-empty{color:rgba(231,222,247,.76);text-shadow:0 2px 16px #080817}
+@media(max-width:600px){
+  #privateScreen .private-screen-head{padding-top:clamp(34px,7vh,70px)}
+  #privateScreen .private-screen-head h2{font-size:clamp(48px,12vw,68px)}
+  #privateField.private-field{padding-bottom:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  #privateScreen:before,#privateScreen:after{animation:none!important}
+}
 </style>
 </head>
 <body>
