@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080a17">
+<meta name="theme-color" content="#020309">
 <title>Наше небо</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Marck+Script&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600;700&display=swap">
 <style>
 /* Макет: наверху название и счётчик дней, ниже поле, где звёзды медленно дрейфуют,
    внизу кнопка «+». Звезда это воспоминание, нажатие открывает карточку. */
@@ -534,933 +534,1274 @@ textarea { resize: vertical; }
 .constellation-points button{padding:7px 10px;border:1px solid rgba(190,210,245,.14);border-radius:999px;background:rgba(180,200,240,.07);color:#e7efff;font:inherit;font-size:11px}
 
 
-/* =========================================================
-   OUR SKY — visual refresh / 2026
-   Presentation-only layer: no database, auth, or app logic changes.
-   ========================================================= */
-:root{
-  --sky-top:#070914;
-  --sky-mid:#0b1020;
-  --sky-low:#11172a;
-  --glow:#f8e6bd;
-  --gold:#f1d6a2;
-  --cream:#f5f1eb;
-  --mist:rgba(218,218,232,.64);
-  --card:#111629;
-  --card-edge:rgba(205,195,226,.16);
-  --font-display:"Cormorant Garamond","Georgia",serif;
-  --font-body:"Manrope","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-html,body{background:#070914}
-body{
-  padding: max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
-  background:
-    radial-gradient(ellipse at 50% -8%,rgba(116,104,169,.22),transparent 43%),
-    linear-gradient(180deg,#080a17 0%,#0a1020 52%,#0d1322 100%);
-}
-.sky{
-  background:
-    radial-gradient(ellipse at 12% 72%,rgba(91,75,151,.16),transparent 36%),
-    radial-gradient(ellipse at 87% 32%,rgba(71,119,145,.13),transparent 38%),
-    radial-gradient(ellipse at 50% 48%,rgba(33,44,75,.24),transparent 68%),
-    linear-gradient(180deg,#080a17 0%,#0a1020 58%,#0d1322 100%);
-}
-#bg{opacity:.82}
-.app{max-width:900px;margin:0 auto}
-.app>header{
-  position:relative;
-  padding:clamp(14px,3.5vh,28px) 10px 17px;
-  border-bottom:1px solid rgba(210,202,232,.09);
-  background:linear-gradient(180deg,rgba(18,21,42,.28),rgba(18,21,42,0));
-}
-.app>header:before{
-  content:"A SHARED UNIVERSE";
-  display:block;
-  margin:0 0 5px;
-  color:rgba(222,205,174,.62);
-  font:700 9px/1 var(--font-body);
-  letter-spacing:.28em;
-}
-.app h1{
-  font:500 clamp(38px,10vw,54px)/.98 var(--font-display);
-  letter-spacing:.015em;
-  color:#f6eee3;
-  text-shadow:0 0 34px rgba(209,188,232,.2);
-}
-.since{margin:7px 0 0;color:rgba(220,216,231,.66);font-size:11px;letter-spacing:.08em}
-.count{
-  width:max-content;max-width:100%;
-  margin:13px auto 0;padding:8px 22px 7px;
-  display:flex;align-items:baseline;gap:9px;
-  border:1px solid rgba(225,207,174,.18);
-  border-radius:999px;
-  background:linear-gradient(110deg,rgba(232,207,161,.075),rgba(168,157,206,.07));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 28px rgba(0,0,0,.12);
-}
-.count b{font:600 clamp(28px,8vw,38px)/1 var(--font-body);color:#f0d8ac;letter-spacing:-.055em}
-.count span{font:500 19px/1 var(--font-display);color:#e8d9c3}
-.detail{margin:6px 0 0;color:rgba(214,211,226,.56);font-size:10px;letter-spacing:.06em}
-.field{isolation:isolate}
-.field:before{
-  content:"";
-  position:absolute;inset:3% 2% 4%;
-  pointer-events:none;z-index:-1;
-  border-radius:50%;
-  background:radial-gradient(ellipse,rgba(103,112,169,.075),rgba(87,125,149,.035) 42%,transparent 72%);
-  filter:blur(18px);
-}
-.star{filter:drop-shadow(0 0 9px var(--star-glow));}
-.star i{
-  width:5px!important;height:5px!important;
-  box-shadow:0 0 2px 1px rgba(255,255,255,.98),0 0 10px 4px var(--star-glow),0 0 27px 9px rgba(183,196,255,.16);
-}
-.star i:before{height:42px;opacity:.3}
-.star-date{font-size:8px;letter-spacing:.1em;color:rgba(237,231,241,.72)}
-.star.first{
-  --star-color:#f7d69b;
-  --star-glow:rgba(246,205,137,.76);
-  filter:drop-shadow(0 0 15px rgba(246,205,137,.48));
-}
-.star.first i{
-  width:6px!important;height:6px!important;
-  box-shadow:0 0 3px 1px #fff,0 0 12px 5px rgba(246,211,154,.62),0 0 34px 12px rgba(234,193,128,.2);
-}
-.dock{
-  position:relative;
-  gap:9px;
-  padding:13px 12px max(10px,env(safe-area-inset-bottom,0px));
-  border:1px solid rgba(204,194,224,.14);
-  border-radius:25px;
-  background:linear-gradient(145deg,rgba(25,29,52,.82),rgba(12,18,34,.88));
-  box-shadow:0 16px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07);
-  backdrop-filter:blur(22px) saturate(130%);
-  -webkit-backdrop-filter:blur(22px) saturate(130%);
-}
-.add{
-  width:58px;height:58px;
-  border:1px solid rgba(255,226,178,.5);
-  border-radius:21px;
-  background:radial-gradient(circle at 35% 20%,#fff0cf 0%,#e7c58e 42%,#b88d60 100%);
-  color:#292033;
-  box-shadow:0 8px 28px rgba(221,183,125,.22),inset 0 1px 0 rgba(255,255,255,.7);
-  transition:transform .22s,filter .22s,box-shadow .22s;
-}
-.add svg{width:25px;height:25px;stroke-width:1.9}
-.add:active{transform:scale(.94)}
-.dock>span{font-size:11px;font-weight:700;letter-spacing:.08em;color:#e6d8c4}
-.sky-tools{
-  width:100%;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;
-  padding:5px 0 0;
-}
-.sky-tools .btn,.dock>#messagesBtn{
-  min-height:37px;padding:8px 12px;
-  border:1px solid rgba(204,194,224,.14);
-  border-radius:999px;
-  background:rgba(255,255,255,.045);
-  color:#dcd9e8;
-  font-size:11px;font-weight:700;letter-spacing:.01em;
-  transition:background .2s,border-color .2s,transform .2s;
-}
-.sky-tools .btn:active,.dock>#messagesBtn:active{transform:scale(.97)}
-#privateStarsBtn{
-  border-color:rgba(219,170,224,.26);
-  background:linear-gradient(110deg,rgba(178,125,190,.15),rgba(132,119,202,.13));
-  color:#f0d8f0;
-}
-#randomStarBtn{color:#f2dfbc}
-#messagesBtn{margin-top:2px}
-.gate{
-  background:
-    radial-gradient(ellipse at 50% 38%,rgba(143,119,185,.2),transparent 42%),
-    rgba(7,9,20,.94);
-  backdrop-filter:blur(18px);
-}
-.gate-in{
-  padding:34px 24px;
-  border:1px solid rgba(215,197,226,.16);
-  border-radius:28px;
-  background:linear-gradient(145deg,rgba(28,31,57,.84),rgba(12,17,33,.9));
-  box-shadow:0 25px 80px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06);
-}
-.gate h2{font:500 54px/1 var(--font-display);color:#f4e7d5;text-shadow:0 0 28px rgba(219,178,208,.24)}
-.gate p{font-size:13px;color:rgba(224,218,233,.7)}
-dialog{
-  width:min(100%,540px);
-  border:1px solid rgba(215,199,225,.18);
-  border-bottom:0;
-  border-radius:30px 30px 0 0;
-  padding:27px 21px calc(25px + env(safe-area-inset-bottom,0px));
-  background:
-    radial-gradient(ellipse at 85% 0%,rgba(167,133,185,.16),transparent 42%),
-    linear-gradient(160deg,#171b32 0%,#10172a 54%,#0c1221 100%);
-  box-shadow:0 -20px 80px rgba(0,0,0,.48);
-}
-dialog::backdrop{background:rgba(4,6,15,.76);backdrop-filter:blur(12px)}
-.close{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.08);color:#f0e6df}
-.card-date{color:#e6c996;font-size:10px;font-weight:800;letter-spacing:.15em}
-.card-title{font:500 39px/1.04 var(--font-display);color:#f4e8dc}
-.card-text{font-size:15px;line-height:1.75;color:#e4e0e7}
-.card-author{color:rgba(221,215,231,.55)}
-.card-photo img,.card-photo video{border-radius:20px}
-.comments{border-color:rgba(211,199,226,.12)}
-.comment,.calendar-entry,.private-entry{
-  border-color:rgba(211,199,226,.13);
-  border-radius:16px;
-  background:rgba(255,255,255,.045);
-}
-.comment strong{color:#ead8bd}
-.comment p{color:#e4dfeb}
-.btn{border-color:rgba(209,199,224,.17);background:rgba(255,255,255,.055);color:#eee8f1}
-.btn.primary,.row .btn.primary{
-  background:linear-gradient(135deg,#f4dfb8,#d8b987);
-  color:#292033;border:0;
-  box-shadow:0 7px 24px rgba(220,183,126,.17);
-}
-.btn.danger{color:#ffb9c4;border-color:rgba(255,145,165,.22)}
-input[type="text"],input[type="date"],input[type="email"],input[type="password"],textarea,
-.memory-form input[type="text"],.memory-form input[type="date"],.memory-form textarea,.memory-form select{
-  border:1px solid rgba(211,199,226,.17);
-  border-radius:14px;
-  background:rgba(5,9,20,.58);
-  color:#f5edf2;
-}
-.memory-section{
-  border-color:rgba(211,199,226,.12);
-  border-radius:19px;
-  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
-}
-.memory-section-title{color:#eee4dc}
-.memory-section-title span{background:rgba(224,198,157,.12);color:#eed6ae}
-.memory-toggle{border-color:rgba(211,199,226,.14);background:rgba(255,255,255,.035)}
-.memory-toggle-copy b{color:#f0e7eb}
-.memory-upload-pick{
-  border-color:rgba(220,195,225,.3);
-  border-radius:17px;
-  background:rgba(175,145,198,.07);
-  color:#eee2f0;
-}
-.memory-preview{border-radius:17px;border-color:rgba(211,199,226,.16)}
-.toast{
-  border-color:rgba(225,207,174,.22);
-  border-radius:18px;
-  background:rgba(19,24,43,.94);
-  color:#f5ebdc;
-  box-shadow:0 12px 38px rgba(0,0,0,.3);
-  backdrop-filter:blur(18px);
-}
-.private-screen{
-  background:
-    radial-gradient(ellipse at 50% 22%,rgba(242,174,218,.24),transparent 42%),
-    radial-gradient(ellipse at 8% 78%,rgba(152,133,230,.24),transparent 42%),
-    radial-gradient(ellipse at 95% 68%,rgba(234,179,184,.15),transparent 38%),
-    linear-gradient(180deg,#171326 0%,#211a35 52%,#100f23 100%);
-}
-.private-back{
-  border-color:rgba(255,222,240,.24);
-  border-radius:15px;
-  background:rgba(255,255,255,.075);
-  padding:10px 14px;
-}
-.private-screen-head{padding:clamp(22px,5vh,40px) 0 15px}
-.private-screen-head h2{font-weight:500;letter-spacing:.01em}
-.private-screen-head p{font-size:12px;letter-spacing:.025em}
-.private-field .secret-star i{box-shadow:0 0 3px 1px #fff,0 0 12px 5px rgba(255,190,231,.7),0 0 34px 12px rgba(196,157,255,.28)}
-.constellation-card{
-  border-color:rgba(210,197,226,.15);
-  border-radius:21px;
-  background:linear-gradient(145deg,rgba(34,39,67,.82),rgba(13,19,35,.92));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 12px 28px rgba(0,0,0,.14);
-}
-.constellation-info h3{font:500 24px/1.05 var(--font-display);color:#f3e7d8}
-.constellation-points button,.constellation-stars button{
-  border-color:rgba(213,198,224,.15);
-  background:rgba(255,255,255,.055);
-  color:#eee6f0;
-  border-radius:999px;
-}
-.calendar-day{border-color:rgba(213,198,224,.11);border-radius:13px;background:rgba(255,255,255,.035)}
-.calendar-day.has-stars{border-color:rgba(236,203,150,.45);background:rgba(236,203,150,.12);color:#f6dcae}
-.admin-access{border-color:rgba(211,199,226,.15);border-radius:21px;background:linear-gradient(145deg,rgba(34,39,67,.78),rgba(13,19,35,.88))}
-@media(max-width:520px){
-  body{padding-left:12px;padding-right:12px}
-  .app>header{padding-top:13px;padding-bottom:12px}
-  .app h1{font-size:43px}
-  .count{margin-top:10px;padding:7px 18px}
-  .field{min-height:100px}
-  .dock{padding:11px 9px max(9px,env(safe-area-inset-bottom,0px));border-radius:22px}
-  .sky-tools{gap:6px}
-  .sky-tools .btn,.dock>#messagesBtn{min-height:35px;padding:7px 10px;font-size:10px}
-  dialog{padding-left:17px;padding-right:17px}
-}
-@media(min-width:700px){
-  .app{max-width:980px}
-  .app>header{padding-top:24px}
-  .dock{max-width:760px;width:100%;align-self:center;margin-bottom:8px}
-  .sky-tools{gap:10px}
-  .sky-tools .btn{padding-inline:17px}
-}
-@media(prefers-reduced-motion:reduce){
-  .add,.sky-tools .btn,.dock>#messagesBtn{transition:none}
-}
-
-
-/* =========================================================
-   OUR SKY — celestial atelier / art direction v2
-   Visual-only redesign. Keep all app mechanics and star geometry intact.
-   ========================================================= */
-:root{
-  --sky-top:#080b18;--sky-mid:#10152a;--sky-low:#111b2b;
-  --cream:#f8f1e8;--gold:#e8c99b;--mist:rgba(226,222,231,.66);
-  --card:#12182a;--card-edge:rgba(226,207,179,.18);
-  --font-display:"Cormorant Garamond",Georgia,serif;
-  --font-body:"Manrope",system-ui,sans-serif;
-}
-html,body{background:#080b18}
-body{
-  padding:clamp(12px,2.2vw,28px);
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(97,103,160,.26),transparent 43%),
-    radial-gradient(ellipse at 4% 70%,rgba(57,121,128,.12),transparent 34%),
-    radial-gradient(ellipse at 100% 82%,rgba(135,91,128,.13),transparent 36%),
-    linear-gradient(155deg,#080b18 0%,#10152a 52%,#101b29 100%);
-}
-.sky{
-  background:
-    radial-gradient(ellipse at 50% 48%,rgba(55,75,112,.22),transparent 64%),
-    radial-gradient(ellipse at 50% 100%,rgba(72,105,111,.12),transparent 48%),
-    linear-gradient(180deg,#080b18 0%,#0c1223 58%,#101a29 100%);
-}
-.sky:before,.sky:after{content:"";position:absolute;pointer-events:none;inset:-18%;border-radius:50%;filter:blur(42px);opacity:.45}
-.sky:before{background:radial-gradient(ellipse at 25% 45%,rgba(74,133,139,.19),transparent 34%),radial-gradient(ellipse at 72% 52%,rgba(142,102,157,.17),transparent 37%);animation:atelier-haze 32s ease-in-out infinite alternate}
-.sky:after{background:radial-gradient(ellipse at 54% 32%,rgba(197,159,124,.10),transparent 30%);animation:atelier-haze 24s ease-in-out infinite alternate-reverse}
-@keyframes atelier-haze{from{transform:translate3d(-1.5%,1%,0) scale(.98)}to{transform:translate3d(1.5%,-1%,0) scale(1.06)}}
-#bg{opacity:.94}
-.app{width:min(100%,1120px);margin:0 auto}
-.app>header{
-  position:relative;padding:clamp(22px,5vh,52px) 16px 22px;
-  border:0;background:none;text-align:center;
-}
-.app>header:before{
-  content:"✧  A LITTLE UNIVERSE, JUST FOR TWO  ✧";
-  display:block;margin:0 0 13px;color:rgba(224,196,158,.76);
-  font:700 9px/1.4 var(--font-body);letter-spacing:.28em;
-}
-.app h1{
-  font:400 clamp(54px,12vw,88px)/.82 var(--font-display);
-  letter-spacing:-.035em;color:#fbf3e9;
-  text-shadow:0 4px 34px rgba(211,190,222,.2);
-}
-.since{margin:17px 0 0;color:rgba(231,222,220,.68);font:500 11px/1.5 var(--font-body);letter-spacing:.17em;text-transform:uppercase}
-.count{
-  width:auto;display:flex;justify-content:center;align-items:center;gap:11px;
-  margin:20px auto 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
-}
-.count:before,.count:after{content:"";width:clamp(24px,8vw,78px);height:1px;background:linear-gradient(90deg,transparent,rgba(224,193,150,.5))}
-.count:after{transform:scaleX(-1)}
-.count b{font:400 clamp(44px,10vw,66px)/.9 var(--font-display);letter-spacing:-.04em;color:#f0d7b3;text-shadow:0 0 32px rgba(224,190,143,.17)}
-.count span{font:400 clamp(19px,4vw,25px)/1 var(--font-display);color:rgba(245,227,207,.9)}
-.detail{margin:8px 0 0;color:rgba(221,215,226,.48);font-size:10px;letter-spacing:.15em}
-.field{isolation:isolate;min-height:0}
-.field:before{
-  inset:0 1% 1%;border-radius:48%;
-  background:radial-gradient(ellipse,rgba(91,124,148,.11),rgba(109,94,145,.06) 43%,transparent 72%);
-  filter:blur(28px)
-}
-.star{filter:drop-shadow(0 0 11px var(--star-glow));transition:filter .35s ease}
-.star i{
-  width:4px!important;height:4px!important;
-  box-shadow:0 0 2px 1px #fff,0 0 10px 4px var(--star-glow),0 0 30px 11px rgba(190,205,255,.14);
-}
-.star i:before{height:46px;opacity:.32}
-.star-date{font-size:8px;letter-spacing:.13em;color:rgba(242,229,216,.7)}
-.star.first{--star-color:#ffe0a9;--star-glow:rgba(255,211,146,.82)}
-.star.first i{width:6px!important;height:6px!important;box-shadow:0 0 3px 1px #fff,0 0 13px 5px rgba(255,218,160,.7),0 0 38px 14px rgba(238,190,132,.23)}
-.dock{
-  align-self:center;width:min(100%,900px);gap:10px;padding:17px 18px max(14px,env(safe-area-inset-bottom,0px));
-  border:1px solid rgba(218,202,183,.14);border-radius:28px;
-  background:linear-gradient(145deg,rgba(27,32,54,.72),rgba(13,21,36,.78));
-  box-shadow:0 22px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07);
-  backdrop-filter:blur(28px) saturate(125%);-webkit-backdrop-filter:blur(28px) saturate(125%);
-}
-.add{
-  width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,229,190,.58);
-  background:radial-gradient(circle at 36% 24%,#fff4db 0%,#e9c99b 48%,#b88c70 100%);
-  color:#292235;box-shadow:0 0 0 6px rgba(228,197,155,.07),0 8px 34px rgba(223,183,132,.28),inset 0 1px 0 rgba(255,255,255,.8);
-  transition:transform .25s,box-shadow .25s
-}
-.add svg{width:23px;height:23px;stroke-width:1.7}
-.add:active{transform:scale(.94)}
-.dock>span{font:600 10px/1.2 var(--font-body);letter-spacing:.19em;text-transform:uppercase;color:#ead8bd}
-.sky-tools{width:100%;gap:8px;padding:4px 0 0}
-.sky-tools .btn,.dock>#messagesBtn{
-  min-height:39px;padding:8px 15px;border:1px solid rgba(216,204,194,.15);border-radius:999px;
-  background:rgba(255,255,255,.035);color:rgba(240,233,231,.84);
-  font:600 10px/1.2 var(--font-body);letter-spacing:.055em;
-  transition:background .25s,border-color .25s,transform .25s
-}
-.sky-tools .btn:active,.dock>#messagesBtn:active{transform:translateY(1px)}
-#randomStarBtn{border-color:rgba(225,194,146,.23);color:#f0d5ac;background:rgba(225,194,146,.055)}
-#privateStarsBtn{border-color:rgba(206,160,210,.28);background:linear-gradient(110deg,rgba(176,125,190,.13),rgba(122,119,190,.13));color:#f0dff0}
-#messagesBtn{margin-top:0}
-.gate{background:radial-gradient(ellipse at 50% 38%,rgba(120,104,153,.24),transparent 48%),rgba(7,10,21,.96);backdrop-filter:blur(24px)}
-.gate-in{padding:42px 30px;border:1px solid rgba(222,201,177,.2);border-radius:4px 34px 4px 34px;background:linear-gradient(145deg,rgba(31,37,61,.86),rgba(12,19,34,.93));box-shadow:0 30px 100px rgba(0,0,0,.38)}
-.gate h2{font:400 62px/.9 var(--font-display);color:#f8ead9;text-shadow:0 0 34px rgba(219,184,163,.2)}
-.gate p{font-size:13px;color:rgba(231,221,225,.72)}
-dialog{
-  width:min(100%,570px);border:1px solid rgba(226,205,177,.2);border-radius:28px 28px 0 0;
-  padding:30px 24px calc(27px + env(safe-area-inset-bottom,0px));
-  background:radial-gradient(ellipse at 80% 0%,rgba(155,125,157,.16),transparent 45%),linear-gradient(155deg,#1b2037 0%,#11192c 58%,#0c1423 100%);
-  box-shadow:0 -25px 90px rgba(0,0,0,.52)
-}
-dialog::backdrop{background:rgba(4,7,16,.78);backdrop-filter:blur(14px)}
-.close{width:42px;height:42px;border:1px solid rgba(226,211,193,.13);background:rgba(255,255,255,.055);color:#f6eadd}
-.card-date{color:#e6c99e;font:700 9px/1.4 var(--font-body);letter-spacing:.2em}
-.card-title{font:400 43px/1 var(--font-display);color:#fbf0e5}
-.card-text{font-size:15px;line-height:1.8;color:rgba(246,238,234,.9)}
-.card-photo img,.card-photo video{border-radius:22px}
-.comments{border-color:rgba(226,207,179,.14)}
-.comment,.calendar-entry{border-color:rgba(226,207,179,.13);border-radius:17px;background:rgba(255,255,255,.035)}
-.comment strong{color:#e9d0ac}
-.btn{border-color:rgba(226,207,179,.18);background:rgba(255,255,255,.045);color:#f3eae5}
-.btn.primary,.row .btn.primary{background:linear-gradient(135deg,#f7e5c5,#d7b88c);color:#292235;border:0;box-shadow:0 8px 26px rgba(215,183,140,.2)}
-.btn.danger{color:#ffbdc5;border-color:rgba(255,145,165,.22)}
-input[type="text"],input[type="date"],input[type="email"],input[type="password"],textarea,
-.memory-form input[type="text"],.memory-form input[type="date"],.memory-form textarea,.memory-form select{
-  border:1px solid rgba(226,207,179,.17);border-radius:14px;background:rgba(5,9,20,.55);color:#f8f0e8
-}
-.memory-section{border-color:rgba(226,207,179,.13);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.014))}
-.memory-section-title{color:#f2e8df}
-.memory-section-title span{background:rgba(224,195,151,.12);color:#efd5ad}
-.memory-toggle{border-color:rgba(226,207,179,.14);background:rgba(255,255,255,.03)}
-.memory-toggle-copy b{color:#f3e9e6}
-.memory-upload-pick{border-color:rgba(226,207,179,.3);background:rgba(193,160,132,.055);color:#f0e3d8}
-.toast{border-color:rgba(226,207,179,.22);border-radius:18px;background:rgba(19,25,43,.96);color:#f7ecdf;box-shadow:0 14px 44px rgba(0,0,0,.38);backdrop-filter:blur(20px)}
-.private-screen{
-  background:
-    radial-gradient(ellipse at 50% 20%,rgba(218,158,201,.24),transparent 42%),
-    radial-gradient(ellipse at 8% 76%,rgba(135,120,208,.24),transparent 44%),
-    radial-gradient(ellipse at 96% 72%,rgba(219,176,161,.16),transparent 40%),
-    linear-gradient(155deg,#171328 0%,#241a37 54%,#111326 100%)
-}
-.private-back{border:1px solid rgba(255,224,240,.25);border-radius:999px;background:rgba(255,255,255,.07);padding:10px 16px;color:#ffedf5}
-.private-screen-head h2{font:400 clamp(48px,11vw,76px)/.9 var(--font-display);letter-spacing:-.03em}
-.private-screen-head p{font-size:11px;letter-spacing:.09em}
-.private-field .secret-star i{box-shadow:0 0 3px 1px #fff,0 0 13px 5px rgba(255,190,231,.72),0 0 38px 14px rgba(196,157,255,.3)}
-.constellation-card{border-color:rgba(226,207,179,.15);border-radius:20px;background:linear-gradient(145deg,rgba(35,40,66,.82),rgba(13,20,36,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 16px 38px rgba(0,0,0,.2)}
-.constellation-info h3{font:400 27px/1 var(--font-display);color:#f4e6d8}
-.constellation-points button,.constellation-stars button{border-color:rgba(226,207,179,.16);background:rgba(255,255,255,.045);color:#f0e8e7}
-.calendar-day{border-color:rgba(226,207,179,.12);border-radius:13px;background:rgba(255,255,255,.03);color:#f1e7e2}
-.calendar-day.has-stars{border-color:rgba(231,197,148,.48);background:rgba(231,197,148,.12);color:#f5d9ad}
-.admin-access{border-color:rgba(226,207,179,.15);border-radius:20px;background:linear-gradient(145deg,rgba(35,40,66,.78),rgba(13,20,36,.9))}
-@media(max-width:600px){
-  body{padding: max(9px,env(safe-area-inset-top,0px)) 10px max(9px,env(safe-area-inset-bottom,0px))}
-  .app>header{padding:clamp(18px,3.5vh,30px) 8px 12px}
-  .app>header:before{font-size:8px;letter-spacing:.2em;margin-bottom:12px}
-  .app h1{font-size:clamp(54px,15vw,70px)}
-  .since{margin-top:13px;font-size:9px;letter-spacing:.12em}
-  .count{margin-top:16px}
-  .count b{font-size:50px}
-  .detail{font-size:9px}
-  .dock{padding:13px 10px max(10px,env(safe-area-inset-bottom,0px));border-radius:23px;gap:8px}
-  .add{width:50px;height:50px}
-  .sky-tools{gap:6px}
-  .sky-tools .btn,.dock>#messagesBtn{min-height:35px;padding:7px 10px;font-size:9px;letter-spacing:.02em}
-  dialog{padding-left:17px;padding-right:17px}
-  .card-title{font-size:38px}
-}
-@media(min-width:700px){
-  .app>header{padding-top:clamp(30px,6vh,68px)}
-  .dock{margin-bottom:8px}
-}
-@media(prefers-reduced-motion:reduce){.sky:before,.sky:after{animation:none!important}.add,.sky-tools .btn{transition:none}}
-
-
-/* Photorealistic observatory art direction */
-:root{--sky-top:#03050c;--sky-mid:#090e1b;--sky-low:#101626;--cream:#f4f1ec;--gold:#e7c99b;--mist:rgba(222,226,235,.66);--font-display:"Cormorant Garamond",Georgia,serif;--font-body:"Manrope",system-ui,sans-serif}
-html,body{background:#03050c}
-body{padding:0;background:#03050c}
-.sky{
- background:
-  linear-gradient(180deg,rgba(2,4,11,.48) 0%,rgba(3,7,17,.12) 42%,rgba(3,7,15,.72) 100%),
-  radial-gradient(ellipse at 50% 53%,rgba(10,17,36,.05),rgba(2,5,13,.34) 74%),
-  url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90") center 48%/cover no-repeat,
-  #03050c;
- transform:scale(1.025)
-}
-.sky:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,5,12,.35),transparent 30%,transparent 70%,rgba(2,5,12,.35));pointer-events:none}
-#bg{opacity:.72;mix-blend-mode:screen}
-.app{width:100%;max-width:none;margin:0 auto}
-.app>header{padding:clamp(22px,5vh,58px) 18px 10px}
-.app>header:before{content:"A PRIVATE UNIVERSE · EST. TOGETHER";display:block;color:rgba(237,218,190,.72);font:600 9px/1.5 var(--font-body);letter-spacing:.34em;margin-bottom:17px}
-.app h1{font:400 clamp(52px,10vw,82px)/.9 var(--font-display);letter-spacing:.015em;color:#f8f5f0;text-shadow:0 3px 34px rgba(174,196,230,.32)}
-.since{margin-top:15px;font:500 10px/1.5 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:rgba(228,231,238,.7)}
-.count{margin:18px auto 0;gap:13px}
-.count:before,.count:after{content:"";height:1px;width:clamp(28px,7vw,82px);background:linear-gradient(90deg,transparent,rgba(225,199,158,.55))}
-.count:after{transform:scaleX(-1)}
-.count b{font:400 clamp(46px,9vw,66px)/.9 var(--font-display);color:#f0d7b1;text-shadow:0 0 30px rgba(234,202,155,.23)}
-.count span{font:400 22px/1 var(--font-display);color:#ead8bf}
-.detail{font-size:10px;letter-spacing:.13em;color:rgba(226,228,236,.57)}
-.field{isolation:isolate}
-.star i{box-shadow:0 0 2px 1px #fff,0 0 9px 3px var(--star-glow),0 0 26px 9px rgba(191,211,255,.19)}
-.star-date{font-size:8px;letter-spacing:.12em;color:rgba(244,237,225,.78)}
-.dock{width:min(100% - 24px,920px);margin:0 auto max(12px,env(safe-area-inset-bottom,0px));padding:14px 16px 13px;gap:8px;border:1px solid rgba(222,220,218,.16);border-radius:22px;background:linear-gradient(135deg,rgba(19,25,38,.77),rgba(8,13,24,.72));box-shadow:0 18px 60px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(26px) saturate(125%);-webkit-backdrop-filter:blur(26px) saturate(125%)}
-.add{width:50px;height:50px;border:1px solid rgba(255,230,194,.75);background:radial-gradient(circle at 35% 25%,#fff7e9,#e8c99b 56%,#98775f);color:#201b20;box-shadow:0 0 0 5px rgba(235,203,161,.08),0 8px 28px rgba(227,190,139,.28)}
-.dock>span{font:600 9px/1.3 var(--font-body);letter-spacing:.19em;text-transform:uppercase;color:#ead9c1}
-.sky-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;width:100%;padding-top:5px}
-.sky-tools .btn,.dock>#messagesBtn{min-height:34px;padding:7px 12px;border:1px solid rgba(220,218,220,.17);border-radius:999px;background:rgba(255,255,255,.045);color:rgba(244,240,235,.88);font:600 9px/1.2 var(--font-body);letter-spacing:.035em}
-.sky-tools .btn:active{background:rgba(255,255,255,.12)}
-#privateStarsBtn{border-color:rgba(200,166,223,.35);background:rgba(144,104,173,.15);color:#f0dff6}
-dialog{border:1px solid rgba(225,211,191,.2);border-radius:26px 26px 0 0;background:radial-gradient(ellipse at 80% 0%,rgba(128,143,181,.15),transparent 48%),linear-gradient(155deg,#171d2b,#0b1220);color:#f4f0e9;box-shadow:0 -24px 90px rgba(0,0,0,.58)}
-dialog::backdrop{background:rgba(0,3,10,.78);backdrop-filter:blur(14px)}
-.card-title{font:400 42px/.98 var(--font-display);color:#f5eee4}
-.card-date{color:#e6c89b;font-size:9px;letter-spacing:.18em}
-.card-text{line-height:1.85;color:rgba(244,240,235,.9)}
-.gate{background:radial-gradient(ellipse at 50% 45%,rgba(58,78,112,.24),transparent 50%),rgba(2,5,12,.97);backdrop-filter:blur(20px)}
-.gate h2{font:400 64px/.9 var(--font-display);color:#f7eee1}
-.private-screen{background:radial-gradient(ellipse at 50% 25%,rgba(111,92,151,.25),transparent 46%),linear-gradient(160deg,#111324,#21172c 55%,#080d19)}
+/* Version 2.0 additions: discovery tools, styled in the original night-sky palette. */
 .memory-browser{display:grid;gap:10px}
-.sky-search{width:100%;min-height:48px;padding:12px 15px;border:1px solid rgba(220,204,180,.2);border-radius:14px;background:rgba(0,0,0,.2);color:#f7f0e8;font:500 14px var(--font-body)}
-.memory-search-count{margin:0;color:rgba(227,220,210,.55);font-size:11px}
+.sky-search{width:100%;min-height:48px;padding:12px 15px;border:1px solid rgba(190,210,245,.18);border-radius:14px;background:rgba(255,255,255,.035);color:#f3f6ff;font:500 14px var(--font-body)}
+.memory-search-count{margin:0;color:rgba(210,220,240,.62);font-size:11px}
 .memory-browser-list{display:grid;gap:8px}
-.memory-browser-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid rgba(226,211,191,.12);border-radius:15px;background:rgba(255,255,255,.035)}
+.memory-browser-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid rgba(190,210,245,.13);border-radius:15px;background:rgba(255,255,255,.025)}
 .memory-browser-open{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:10px 5px;border:0;background:none;color:inherit;text-align:left}
-.memory-browser-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#ead3ac;box-shadow:0 0 12px rgba(234,211,172,.7)}
+.memory-browser-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#e8efff;box-shadow:0 0 12px rgba(210,225,255,.7)}
 .memory-browser-copy{display:grid;gap:3px;min-width:0}
 .memory-browser-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600}
-.memory-browser-copy small{color:rgba(225,220,215,.54);font-size:10px}
-.memory-browser-arrow{margin-left:auto;color:rgba(234,211,172,.72)}
-.memory-fav{width:38px;height:38px;flex:none;border:1px solid rgba(226,211,191,.12);border-radius:12px;background:rgba(255,255,255,.04);color:#c9c1c0;font-size:19px}
-.memory-fav.active{color:#f1b7c5;border-color:rgba(241,183,197,.25);background:rgba(241,183,197,.09)}
-.timeline-month{margin:20px 0 8px;color:#e6c89b;font:500 22px var(--font-display);text-transform:capitalize}
-.timeline-entry{display:flex;align-items:center;gap:13px;width:100%;padding:12px 8px;border:0;border-bottom:1px solid rgba(230,220,210,.1);background:none;color:#f5eee7;text-align:left}
-.timeline-date{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid rgba(228,202,161,.28);border-radius:50%;color:#ecd2a8;font:500 15px var(--font-display)}
+.memory-browser-copy small{color:rgba(210,220,240,.54);font-size:10px}
+.memory-browser-arrow{margin-left:auto;color:rgba(210,225,255,.72)}
+.memory-fav{width:38px;height:38px;flex:none;border:1px solid rgba(190,210,245,.14);border-radius:12px;background:rgba(255,255,255,.035);color:#c9d5eb;font-size:19px}
+.memory-fav.active{color:#f0c6d8;border-color:rgba(240,198,216,.25);background:rgba(240,198,216,.08)}
+.timeline-month{margin:20px 0 8px;color:#e8efff;font:500 22px var(--font-display);text-transform:capitalize}
+.timeline-entry{display:flex;align-items:center;gap:13px;width:100%;padding:12px 8px;border:0;border-bottom:1px solid rgba(190,210,245,.1);background:none;color:#f3f6ff;text-align:left}
+.timeline-date{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid rgba(190,210,245,.25);border-radius:50%;color:#e8efff;font:500 15px var(--font-display)}
 .timeline-copy{display:grid;gap:3px;min-width:0}
-.timeline-copy b{font-size:12px}.timeline-copy small{overflow:hidden;max-width:260px;color:rgba(231,225,218,.52);text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.timeline-copy b{font-size:12px}
+.timeline-copy small{overflow:hidden;max-width:260px;color:rgba(210,220,240,.52);text-overflow:ellipsis;white-space:nowrap;font-size:10px}
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat-tile{display:grid;gap:5px;padding:18px 15px;border:1px solid rgba(226,211,191,.14);border-radius:17px;background:rgba(255,255,255,.035)}
-.stat-tile b{font:400 36px/1 var(--font-display);color:#efd4ac}
-.stat-tile span{font-size:10px;color:rgba(231,225,218,.62);letter-spacing:.04em}
-@media(max-width:600px){.app>header{padding:clamp(16px,3.4vh,28px) 10px 8px}.app h1{font-size:clamp(54px,14vw,70px)}.dock{width:calc(100% - 18px);padding:11px 9px max(10px,env(safe-area-inset-bottom,0px));gap:7px;border-radius:19px}.sky-tools{gap:5px}.sky-tools .btn,.dock>#messagesBtn{min-height:32px;padding:6px 9px;font-size:8px}.add{width:46px;height:46px}.card-title{font-size:38px}}
-@media(min-width:760px){.app>header{padding-top:5vh}.field{max-width:1280px;width:100%;margin:0 auto}.dock{margin-bottom:16px}}
-@media(prefers-reduced-motion:reduce){.sky:before,.sky:after{animation:none!important}}
-
-
-
-/* ── НОВОЕ НЕБО · cinematic deep-space visual only ── */
-:root{
-  --sky-top:#030711;--sky-mid:#071426;--sky-low:#0a1b2b;
-  --cream:#f3f7ff;--gold:#c6e8f0;--mist:rgba(203,222,238,.68);
-  --font-display:"Cormorant Garamond",Georgia,serif;
-  --font-body:"Manrope",system-ui,sans-serif;
-}
-html,body{background:#030711}
-body{isolation:isolate}
-.sky{
-  background:
-    radial-gradient(ellipse at 50% 108%,rgba(24,104,133,.34),transparent 48%),
-    linear-gradient(180deg,rgba(2,7,17,.28),rgba(3,9,20,.08) 34%,rgba(2,8,18,.65) 100%),
-    url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=2600&q=90") center 48%/cover no-repeat,
-    #030711;
-  transform:scale(1.035);
-  filter:saturate(.9) contrast(1.08);
-}
-.sky:before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 50% 48%,transparent 20%,rgba(1,5,14,.25) 72%,rgba(1,4,11,.8) 100%),
-    linear-gradient(90deg,rgba(1,5,13,.4),transparent 24%,transparent 76%,rgba(1,5,13,.4));
-}
-.sky:after{
-  content:"";position:absolute;inset:auto -15% -30% -15%;height:58%;
-  border-radius:50% 50% 0 0;
-  background:radial-gradient(ellipse at 50% 0%,rgba(61,155,180,.16),rgba(15,51,78,.12) 34%,transparent 72%);
-  filter:blur(30px);pointer-events:none;
-}
-#bg{opacity:.62;mix-blend-mode:screen}
-.app{width:100%;max-width:1500px;margin:0 auto;padding:0 clamp(12px,3vw,42px)}
-.app>header{
-  position:relative;padding:clamp(23px,5vh,58px) 18px 12px;
-  text-shadow:0 4px 35px rgba(0,0,0,.5);
-}
-.app>header:before{
-  content:"THE SKY WE SHARE";display:block;margin:0 auto 13px;
-  color:rgba(184,225,238,.78);font:700 8px/1.4 var(--font-body);
-  letter-spacing:.48em;text-transform:uppercase;
-}
-.app h1{
-  color:#f4f8fb;font:400 clamp(54px,9vw,94px)/.83 var(--font-display);
-  letter-spacing:.012em;text-shadow:0 0 24px rgba(138,207,232,.18),0 8px 38px rgba(0,0,0,.6);
-}
-.since{
-  margin-top:18px;color:rgba(211,229,239,.7);
-  font:600 9px/1.5 var(--font-body);letter-spacing:.24em;text-transform:uppercase;
-}
-.count{margin:19px auto 0;gap:12px}
-.count:before,.count:after{
-  content:"";display:block;width:clamp(22px,5vw,66px);height:1px;
-  background:linear-gradient(90deg,transparent,rgba(156,218,235,.72));
-}
-.count:after{transform:scaleX(-1)}
-.count b{
-  color:#d5f1f7;font:400 clamp(45px,7vw,68px)/.85 var(--font-display);
-  text-shadow:0 0 26px rgba(109,202,229,.34);
-}
-.count span{color:#d7eaf0;font:400 22px/1 var(--font-display)}
-.detail{margin-top:8px;color:rgba(203,224,234,.57);font-size:9px;letter-spacing:.16em}
-.field{
-  position:relative;isolation:isolate;overflow:visible;
-  margin:clamp(5px,1.5vh,18px) auto 12px;width:100%;max-width:1380px;
-}
-.field:before{
-  content:"";position:absolute;z-index:-1;inset:2% 1.5%;
-  border:1px solid rgba(170,220,238,.075);border-radius:48% 48% 42% 42%/24% 24% 18% 18%;
-  background:
-    radial-gradient(ellipse at 50% 52%,rgba(44,131,159,.095),transparent 56%),
-    radial-gradient(ellipse at 50% 100%,rgba(26,82,111,.13),transparent 50%);
-  box-shadow:inset 0 0 70px rgba(54,141,169,.045),0 0 80px rgba(0,0,0,.12);
-  pointer-events:none;
-}
-.field:after{
-  content:"";position:absolute;z-index:-1;left:50%;top:50%;
-  width:min(76vw,780px);height:min(76vw,780px);max-height:92%;
-  transform:translate(-50%,-50%);border:1px solid rgba(181,224,238,.055);
-  border-radius:50%;box-shadow:0 0 0 28px rgba(181,224,238,.012),0 0 0 74px rgba(181,224,238,.009);
-  pointer-events:none;
-}
-.star{filter:drop-shadow(0 0 9px var(--star-glow)) drop-shadow(0 0 18px rgba(119,207,232,.18))}
-.star i{
-  background:#f4fbff;
-  box-shadow:0 0 2px 1px #fff,0 0 9px 4px var(--star-glow),0 0 25px 9px rgba(122,208,234,.2);
-}
-.star i:before{height:42px;opacity:.28;background:linear-gradient(180deg,transparent,rgba(187,234,246,.7) 45%,#fff 50%,rgba(187,234,246,.7) 55%,transparent)}
-.star-date{color:rgba(227,243,248,.76);text-shadow:0 2px 12px #020711,0 0 7px #020711}
-.star.first{--star-color:#e5f9ff;--star-glow:rgba(132,225,246,.75);filter:drop-shadow(0 0 16px rgba(117,217,242,.75))}
-.star.first i{box-shadow:0 0 3px 1px #fff,0 0 15px 6px rgba(165,234,248,.66),0 0 42px 15px rgba(84,192,224,.25)}
-.star.first .star-date{color:#c9f1f7}
-.dock{
-  position:relative;z-index:3;width:min(100%,980px);margin:0 auto max(10px,env(safe-area-inset-bottom,0px));
-  padding:15px 18px max(13px,env(safe-area-inset-bottom,0px));
-  gap:9px;border:1px solid rgba(189,226,239,.18);border-radius:26px;
-  background:linear-gradient(135deg,rgba(14,31,48,.76),rgba(5,14,27,.8));
-  box-shadow:0 22px 80px rgba(0,0,0,.48),inset 0 1px rgba(235,250,255,.1),0 0 45px rgba(62,152,181,.07);
-  backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%);
-}
-.add{
-  width:54px;height:54px;border:1px solid rgba(202,241,249,.72);
-  background:radial-gradient(circle at 34% 24%,#f5ffff,#a6dce8 48%,#397d98 100%);
-  color:#09202b;box-shadow:0 0 0 6px rgba(133,214,232,.08),0 8px 32px rgba(70,177,205,.28),inset 0 1px rgba(255,255,255,.9);
-  transition:transform .25s ease,box-shadow .25s ease;
-}
-@media(hover:hover){.add:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 0 0 8px rgba(133,214,232,.1),0 12px 40px rgba(70,177,205,.38)}}
-.dock>span{color:rgba(206,235,242,.8);font:700 8px/1.4 var(--font-body);letter-spacing:.25em;text-transform:uppercase}
-.sky-tools{gap:8px;padding-top:7px}
-.sky-tools .btn,.dock>#messagesBtn{
-  min-height:36px;padding:8px 14px;border:1px solid rgba(187,225,238,.17);
-  border-radius:999px;background:rgba(215,243,250,.045);color:rgba(228,244,248,.9);
-  font:600 9px/1.2 var(--font-body);letter-spacing:.035em;
-  transition:background .2s,border-color .2s,transform .2s;
-}
-@media(hover:hover){.sky-tools .btn:hover,.dock>#messagesBtn:hover{background:rgba(143,211,229,.13);border-color:rgba(187,225,238,.38);transform:translateY(-1px)}}
-#privateStarsBtn{border-color:rgba(194,169,237,.32);background:rgba(120,93,165,.16);color:#e9e1ff}
-#messagesBtn{border-color:rgba(187,225,238,.18);background:rgba(215,243,250,.045);color:#e4f4f8}
-dialog{
-  border:1px solid rgba(178,222,237,.2);border-radius:28px 28px 0 0;
-  background:radial-gradient(ellipse at 80% 0%,rgba(69,151,177,.17),transparent 48%),linear-gradient(155deg,#14283a,#071421);
-  color:#eef8fa;box-shadow:0 -24px 90px rgba(0,0,0,.62);
-}
-dialog::backdrop{background:rgba(0,5,13,.8);backdrop-filter:blur(16px)}
-.card-title{color:#effaff}
-.card-date{color:#a9e3ef}
-.card-text{color:rgba(232,245,248,.9)}
-.gate{background:radial-gradient(ellipse at 50% 44%,rgba(37,111,143,.25),transparent 50%),rgba(2,7,16,.97)}
-.gate h2{color:#effaff;text-shadow:0 0 38px rgba(109,203,229,.4)}
-.private-screen{background:radial-gradient(ellipse at 50% 25%,rgba(111,92,151,.25),transparent 46%),linear-gradient(160deg,#111324,#21172c 55%,#080d19)}
-@media(max-width:600px){
-  .app{padding:0 8px}
-  .app>header{padding:clamp(19px,3.7vh,34px) 8px 8px}
-  .app>header:before{font-size:7px;letter-spacing:.34em;margin-bottom:12px}
-  .app h1{font-size:clamp(55px,14vw,76px)}
-  .since{margin-top:13px;font-size:8px;letter-spacing:.17em}
-  .count{margin-top:15px}
-  .count b{font-size:54px}
-  .detail{font-size:8px}
-  .field{margin-top:5px}
-  .field:before{inset:2% 0;border-radius:46% 46% 40% 40%/18% 18% 15% 15%}
-  .field:after{width:90vw;height:90vw;max-height:80%}
-  .dock{width:100%;padding:12px 9px max(10px,env(safe-area-inset-bottom,0px));border-radius:22px;gap:7px}
-  .add{width:48px;height:48px}
-  .sky-tools{gap:5px}
-  .sky-tools .btn,.dock>#messagesBtn{min-height:33px;padding:7px 10px;font-size:8px}
-}
-@media(min-width:760px){
-  .app>header{padding-top:clamp(30px,5vh,60px)}
-  .field{max-width:1380px}
-  .dock{margin-bottom:18px}
-}
-@media(prefers-reduced-motion:reduce){.add,.sky-tools .btn{transition:none!important}}
-
-
+.stat-tile{display:grid;gap:5px;padding:18px 15px;border:1px solid rgba(190,210,245,.14);border-radius:17px;background:rgba(255,255,255,.025)}
+.stat-tile b{font:400 36px/1 var(--font-display);color:#e8efff}
+.stat-tile span{font-size:10px;color:rgba(210,220,240,.62);letter-spacing:.04em}
 .card-photo{display:block;width:100%;min-width:0;position:relative;z-index:1;overflow:visible}
 .card-photo img,.card-photo video{display:block!important;width:100%!important;height:auto;max-height:min(58vh,520px)!important;object-fit:contain!important;visibility:visible!important;opacity:1!important}
-.media-load-error{margin:10px 0;padding:12px 14px;border:1px solid rgba(190,220,235,.18);border-radius:12px;background:rgba(255,255,255,.045);color:rgba(225,239,245,.72);font-size:12px}
+.media-load-error{margin:10px 0;padding:12px 14px;border:1px solid rgba(190,210,245,.18);border-radius:12px;background:rgba(255,255,255,.035);color:rgba(210,220,240,.72);font-size:12px}
 
-/* SECRET SKY — cinematic photographic treatment, presentation only */
-#privateScreen.private-screen{
-  isolation:isolate;
-  padding: max(14px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));
-  color:#f4efff;
-  background:
-    linear-gradient(180deg,rgba(8,7,22,.48) 0%,rgba(13,10,31,.16) 38%,rgba(5,7,20,.56) 100%),
-    radial-gradient(ellipse at 50% 55%,rgba(119,89,173,.22),transparent 62%),
-    url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=2600&q=90") center 48%/cover no-repeat,
-    #070817;
-}
-#privateScreen:before{
-  inset:0;opacity:1;filter:none;animation:none;
-  background:
-    radial-gradient(ellipse at 50% 42%,rgba(169,132,221,.14),transparent 48%),
-    linear-gradient(90deg,rgba(5,7,18,.38),transparent 22%,transparent 78%,rgba(5,7,18,.38)),
-    linear-gradient(180deg,rgba(5,6,18,.30),transparent 24%,transparent 72%,rgba(5,6,18,.42));
-}
-#privateScreen:after{
-  inset:auto -20% -24%;height:52%;opacity:.7;filter:blur(38px);animation:none;
-  background:radial-gradient(ellipse at 50% 0%,rgba(140,110,197,.24),rgba(57,65,119,.10) 42%,transparent 72%);
-}
-#privateScreen>*{z-index:1}
-#privateScreen .private-top{min-height:42px}
-#privateScreen .private-back{
-  padding:10px 16px;border-color:rgba(220,207,255,.22);
-  background:rgba(9,12,28,.46);color:#f3edff;
-  box-shadow:0 8px 28px rgba(0,0,0,.18);backdrop-filter:blur(18px);
-}
-#privateScreen .private-top small{
-  color:rgba(224,214,247,.68);font-size:9px;letter-spacing:.28em;
-}
-#privateScreen .private-screen-head{padding:clamp(28px,6vh,66px) 0 10px;text-shadow:0 5px 28px rgba(0,0,0,.55)}
-#privateScreen .private-screen-head .private-kicker{
-  margin:0 0 13px;color:rgba(218,199,245,.82);
-  font:600 9px/1.5 var(--font-body);letter-spacing:.34em;text-transform:uppercase;
-}
-#privateScreen .private-screen-head h2{
-  color:#f6f0ff;font:400 clamp(48px,10vw,82px)/.9 var(--font-display);
-  letter-spacing:-.025em;text-shadow:0 0 34px rgba(184,151,231,.22),0 8px 36px rgba(0,0,0,.62);
-}
-#privateScreen .private-screen-head>p:last-child{
-  margin:14px 0 0;color:rgba(226,216,241,.72);
-  font:500 10px/1.6 var(--font-body);letter-spacing:.12em;
-}
-#privateField.private-field{
-  margin-top:8px;min-height:0;padding:12px 2px 26px;
-}
-#privateField:before{
-  content:"";position:absolute;left:50%;top:50%;width:min(86vw,620px);aspect-ratio:1;
-  transform:translate(-50%,-50%);border:1px solid rgba(213,198,247,.075);
-  border-radius:50%;box-shadow:0 0 90px rgba(120,103,178,.055),inset 0 0 80px rgba(120,103,178,.035);
-  pointer-events:none;
-}
-#privateField .secret-star{--star-color:#f4eaff;--star-glow:rgba(199,169,255,.9);filter:drop-shadow(0 0 12px rgba(179,151,236,.42))}
-#privateField .secret-star i{
-  box-shadow:0 0 3px 1px rgba(255,255,255,.98),0 0 12px 5px rgba(208,185,255,.78),0 0 34px 13px rgba(145,119,210,.36);
-}
-#privateField .secret-star .star-date{
-  color:rgba(242,234,255,.88);font:600 9px/1.4 var(--font-body);
-  letter-spacing:.12em;text-shadow:0 2px 12px #070817,0 0 8px #070817;
-}
-#privateScreen .private-empty{color:rgba(231,222,247,.76);text-shadow:0 2px 16px #080817}
-@media(max-width:600px){
-  #privateScreen .private-screen-head{padding-top:clamp(34px,7vh,70px)}
-  #privateScreen .private-screen-head h2{font-size:clamp(48px,12vw,68px)}
-  #privateField.private-field{padding-bottom:32px}
-}
-@media(prefers-reduced-motion:reduce){
-  #privateScreen:before,#privateScreen:after{animation:none!important}
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   OUR SKY — TOTAL CINEMATIC REDESIGN
-   Visual layer only. No data, DOM content, star positions or handlers changed.
-   ═══════════════════════════════════════════════════════════════ */
-:root{
-  --cream:#f4f5ff;--gold:#d9c7ff;--mist:rgba(218,224,246,.68);
-  --font-display:"Cormorant Garamond",Georgia,serif;
-  --font-body:"Manrope",system-ui,sans-serif;
-}
-html,body{width:100%;min-height:100%;margin:0;background:#050713;color:var(--cream)}
-body{padding:0!important;overflow:hidden;background:#050713}
-.sky{
-  position:fixed;inset:-2%;z-index:0;transform:scale(1.02);
-  background:
-    linear-gradient(180deg,rgba(3,5,17,.52),rgba(4,7,20,.12) 36%,rgba(4,6,17,.34) 70%,rgba(3,5,14,.82)),
-    radial-gradient(ellipse at 50% 42%,rgba(116,99,180,.20),transparent 58%),
-    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90") center 48%/cover no-repeat,
-    #050713;
-  filter:saturate(.92) contrast(1.1);
-}
-.sky:before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 18% 38%,rgba(100,129,202,.16),transparent 32%),
-    radial-gradient(ellipse at 82% 62%,rgba(171,105,190,.14),transparent 34%),
-    linear-gradient(90deg,rgba(2,4,14,.42),transparent 23%,transparent 77%,rgba(2,4,14,.42));
-  animation:sky-breath 24s ease-in-out infinite alternate;
-}
-.sky:after{
-  content:"";position:absolute;left:-20%;right:-20%;bottom:-30%;height:60%;
-  background:radial-gradient(ellipse at 50% 0%,rgba(112,148,207,.19),transparent 65%);
-  filter:blur(38px);pointer-events:none;
-}
-@keyframes sky-breath{from{opacity:.65;transform:scale(1)}to{opacity:1;transform:scale(1.05)}}
-#bg{opacity:.34!important;mix-blend-mode:screen;z-index:0}
-.app#app{
-  position:relative;z-index:1;isolation:isolate;
-  width:100%;max-width:1240px;height:100vh;height:100svh;min-height:0;
-  margin:0 auto;padding: max(104px,calc(env(safe-area-inset-top) + 82px)) clamp(14px,3vw,38px) max(12px,env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;gap:0;overflow:hidden;
-}
-.app>header{
-  flex:none;position:relative;text-align:center;padding:8px 8px 14px!important;
-  border:0!important;background:none!important;
-  text-shadow:0 8px 32px rgba(0,0,0,.55);
-}
-.app>header:before{
-  content:"A UNIVERSE MADE OF MEMORIES";display:block;margin:0 0 9px;
-  color:rgba(211,203,244,.78);font:700 8px/1.5 var(--font-body);
-  letter-spacing:.38em;
-}
-.app h1{
-  margin:0;color:#faf7ff!important;
-  font:400 clamp(49px,10vw,84px)/.82 var(--font-display)!important;
-  letter-spacing:-.035em;text-shadow:0 0 34px rgba(191,171,255,.26),0 10px 38px rgba(0,0,0,.7);
-}
-.since{
-  margin:12px 0 0!important;color:rgba(228,224,245,.68)!important;
-  font:600 9px/1.5 var(--font-body)!important;letter-spacing:.25em!important;text-transform:uppercase;
-}
-.count{
-  display:flex;align-items:baseline;justify-content:center;gap:10px;
-  width:max-content;margin:12px auto 0!important;padding:0!important;
-  border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
-}
-.count:before,.count:after{content:"";display:block;width:clamp(20px,5vw,56px);height:1px;background:linear-gradient(90deg,transparent,rgba(202,188,245,.72))}
-.count:after{transform:scaleX(-1)}
-.count b{color:#e9e0ff!important;font:400 clamp(34px,7vw,50px)/.9 var(--font-display)!important;text-shadow:0 0 22px rgba(189,163,255,.38)}
-.count span{color:rgba(241,236,255,.9)!important;font:400 18px/1 var(--font-display)!important}
-.detail{margin:7px 0 0!important;color:rgba(218,218,241,.48)!important;font:500 9px/1.5 var(--font-body)!important;letter-spacing:.16em!important}
-.field#field{
-  position:relative;isolation:isolate;flex:1 1 auto;min-height:80px;width:100%;
-  overflow:hidden;touch-action:manipulation;
-}
-.field#field:before{
-  content:"";position:absolute;inset:4% 3%;z-index:-1;pointer-events:none;border-radius:50%;
-  border:1px solid rgba(215,204,255,.075);
-  background:radial-gradient(ellipse at 50% 50%,rgba(134,119,193,.10),transparent 68%);
-  box-shadow:inset 0 0 100px rgba(127,112,190,.045),0 0 90px rgba(101,113,177,.05);
-}
-#field .star{filter:drop-shadow(0 0 12px var(--star-glow)) drop-shadow(0 0 26px rgba(166,153,235,.14))}
-#field .star i{
-  background:#fff!important;
-  box-shadow:0 0 2px 1px #fff,0 0 10px 4px var(--star-glow),0 0 30px 11px rgba(179,168,255,.19)!important;
-}
-#field .star-date{
-  color:rgba(239,235,255,.82)!important;font:600 8px/1.4 var(--font-body)!important;
-  letter-spacing:.14em!important;text-shadow:0 2px 12px #050713,0 0 7px #050713!important;
-}
-#field .star.first{--star-color:#f2e4ff;--star-glow:rgba(220,191,255,.94)}
-#field .star.first i{box-shadow:0 0 3px 1px #fff,0 0 15px 6px rgba(218,192,255,.82),0 0 44px 16px rgba(159,128,230,.3)!important}
-.dock#dock{
-  position:relative;z-index:4;flex:none;align-self:center;
-  width:min(100%,900px);max-height:30svh;overflow-y:auto;overscroll-behavior:contain;
-  display:flex;flex-direction:column;align-items:center;gap:9px;
-  margin:8px auto 0!important;padding:13px 13px max(12px,env(safe-area-inset-bottom))!important;
-  border:1px solid rgba(220,211,255,.20)!important;border-radius:25px!important;
-  background:linear-gradient(145deg,rgba(12,17,37,.78),rgba(7,10,25,.88))!important;
-  box-shadow:0 18px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10)!important;
-  backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%);
-  scrollbar-width:none;
-}
-.dock#dock::-webkit-scrollbar{display:none}
-.dock .add{
-  flex:none;width:53px!important;height:53px!important;border-radius:50%!important;
-  border:1px solid rgba(241,229,255,.75)!important;
-  background:radial-gradient(circle at 34% 25%,#fff 0%,#e5d5ff 35%,#9b85d0 100%)!important;
-  color:#171128!important;box-shadow:0 0 0 7px rgba(197,172,255,.09),0 0 34px rgba(177,145,255,.4),inset 0 1px 0 #fff!important;
-}
-.dock .add svg{width:23px!important;height:23px!important}
-.dock>span{
-  color:rgba(231,223,255,.78)!important;font:700 8px/1.2 var(--font-body)!important;
-  letter-spacing:.27em!important;text-transform:uppercase;
-}
-.sky-tools{
-  display:flex!important;justify-content:center;align-items:center;flex-wrap:wrap;
-  width:100%;gap:7px!important;padding:4px 0 0!important;
-}
-.sky-tools .btn,.dock>#messagesBtn{
-  min-height:35px!important;padding:8px 12px!important;
-  border:1px solid rgba(211,204,246,.18)!important;border-radius:999px!important;
-  background:rgba(255,255,255,.055)!important;color:rgba(241,237,255,.88)!important;
-  font:600 9px/1.2 var(--font-body)!important;letter-spacing:.035em!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
-  transition:transform .2s,background .2s,border-color .2s;
-}
-.sky-tools .btn:active,.dock>#messagesBtn:active{transform:scale(.96)}
-#privateStarsBtn{background:linear-gradient(110deg,rgba(154,121,210,.23),rgba(106,122,193,.18))!important;border-color:rgba(211,190,255,.34)!important;color:#f0e6ff!important}
-#randomStarBtn{border-color:rgba(230,205,255,.30)!important}
-#messagesBtn{margin-top:2px}
-button:focus-visible{outline:2px solid rgba(224,210,255,.9);outline-offset:3px}
-dialog{
-  border:1px solid rgba(216,205,255,.22)!important;border-radius:26px!important;
-  background:linear-gradient(155deg,rgba(19,23,46,.98),rgba(7,10,24,.99))!important;
-  color:#f3efff!important;box-shadow:0 30px 100px rgba(0,0,0,.65)!important;
-  backdrop-filter:blur(28px);
-}
-dialog::backdrop{background:rgba(2,4,13,.72);backdrop-filter:blur(9px)}
-.close{background:rgba(255,255,255,.08)!important;border:1px solid rgba(220,210,255,.16)!important;color:#f4efff!important}
-.card-date{color:#c8b4f3!important}
-.card-photo{position:relative;z-index:1}
-#privateScreen.private-screen{
-  isolation:isolate;z-index:6;
-  padding:max(104px,calc(env(safe-area-inset-top) + 82px)) max(15px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));
-  background:
-    linear-gradient(180deg,rgba(9,6,24,.55),rgba(16,10,35,.12) 44%,rgba(5,6,19,.55)),
-    radial-gradient(ellipse at 50% 54%,rgba(157,111,205,.18),transparent 60%),
-    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=90") center 48%/cover no-repeat,#080716;
-}
-#privateScreen:before{
-  inset:0;opacity:1;filter:none;animation:none;
-  background:linear-gradient(90deg,rgba(4,4,17,.38),transparent 24%,transparent 76%,rgba(4,4,17,.38)),linear-gradient(180deg,rgba(4,4,17,.25),transparent 30%,transparent 75%,rgba(4,4,17,.4));
-}
-#privateScreen:after{opacity:.55;filter:blur(38px);animation:none}
-#privateScreen>*{z-index:1}
-#privateScreen .private-screen-head{padding:clamp(10px,2.5vh,24px) 0 8px}
-#privateScreen .private-screen-head h2{font-size:clamp(48px,10vw,78px);line-height:.88;color:#fbf7ff;text-shadow:0 0 32px rgba(193,155,239,.3),0 8px 36px rgba(0,0,0,.62)}
-#privateField.private-field{flex:1;min-height:80px;margin-top:6px}
-#privateField .secret-star i{box-shadow:0 0 3px 1px #fff,0 0 14px 5px rgba(211,184,255,.85),0 0 40px 15px rgba(152,122,218,.34)!important}
-#privateField .secret-star .star-date{color:rgba(244,235,255,.9);font:600 8px/1.4 var(--font-body);letter-spacing:.14em}
-#privateScreen .private-back{background:rgba(9,12,29,.56);border-color:rgba(223,211,255,.25);color:#f3edff;backdrop-filter:blur(16px)}
-#privateScreen .private-top small{color:rgba(231,218,255,.75)}
-@media(max-height:740px){
-  .app#app,#privateScreen.private-screen{padding-top:max(88px,calc(env(safe-area-inset-top) + 68px))}
-  .app>header{padding-bottom:8px!important}
-  .app h1{font-size:clamp(44px,9vw,68px)!important}
-  .dock#dock{max-height:32svh;padding-top:9px!important;gap:6px}
-  .dock .add{width:46px!important;height:46px!important}
-}
-@media(min-width:760px){
-  .app#app{padding-top:clamp(34px,6vh,76px)}
-  #privateScreen.private-screen{padding-top:clamp(34px,6vh,76px)}
-  .app>header{padding-bottom:22px!important}
-  .dock#dock{max-height:27svh}
-}
-@media(max-width:430px){
-  .app#app{padding-left:10px;padding-right:10px}
-  .app h1{font-size:clamp(48px,12vw,65px)!important}
-  .dock#dock{border-radius:22px!important;padding-left:9px!important;padding-right:9px!important}
-  .sky-tools{gap:6px!important}
-  .sky-tools .btn,.dock>#messagesBtn{min-height:33px!important;padding:7px 10px!important;font-size:8px!important}
-}
-@media(prefers-reduced-motion:reduce){.sky:before{animation:none!important}.sky-tools .btn,.add{transition:none!important}}
 </style>
 </head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="app" id="app" hidden>
+  <header>
+    <h1>Наше небо</h1>
+    <p class="since" id="since"></p>
+    <p class="count"><b id="days">0</b><span id="daysWord">дней</span></p>
+    <p class="detail" id="detail"></p>
+  </header>
+  <div class="field" id="field" role="group" aria-label="Звёзды с нашими воспоминаниями"></div>
+  <div class="dock" id="dock">
+    <button class="add" id="addBtn" type="button" aria-label="Добавить звезду">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+    </button>
+    <span>Добавить звезду</span>
+    <div class="sky-tools" id="skyTools">
+      <button class="btn" id="randomStarBtn" type="button">✧ Случайная звезда</button>
+      <button class="btn" id="constellationsBtn" type="button">Созвездия</button>
+      <button class="btn" id="calendarBtn" type="button">Календарь</button>
+      <button class="btn" id="privateStarsBtn" type="button" hidden>✦ Наше тайное небо</button>
+    </div>
+    <button class="btn" id="messagesBtn" type="button" hidden>Сообщения пользователям</button>
+  </div>
+</div>
+
+<section class="private-screen" id="privateScreen" hidden>
+  <div class="private-top">
+    <button class="private-back" id="privateBackBtn" type="button">← Основное небо</button>
+    <small>Личное пространство</small>
+  </div>
+  <header class="private-screen-head">
+    <p class="private-kicker">только для нас двоих</p>
+    <h2>Наше тайное небо</h2>
+    <p>Воспоминания, которые видим только мы</p>
+  </header>
+  <div class="private-field" id="privateField"></div>
+</section>
+
+<section class="gate" id="gate" hidden>
+  <div class="gate-in">
+    <h2>Наше небо</h2>
+    <p id="gateMsg">Наше небо хранит воспоминания. Можно войти или просто посмотреть.</p>
+    <p class="err" id="gateErr" role="alert"></p>
+  </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.8"></script>
+<script src="config.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const CFG = window.CONFIG || {};
+  const FIRST = CFG.FIRST_STAR || { title: "Всё началось", date: CFG.START_DATE || "2026-11-03", text: "" };
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- Мелкие помощники ---------- */
+  const ymd = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const parseDay = (s) => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, m - 1, d); };
+  const fmtShort = (s) => parseDay(s).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+  const fmtFull = (s) => parseDay(s).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+  const plural = (n, f) => {
+    const a = Math.abs(n) % 100, b = a % 10;
+    if (a > 10 && a < 20) return f[2];
+    if (b > 1 && b < 5) return f[1];
+    if (b === 1) return f[0];
+    return f[2];
+  };
+  const isLocked = (s) => !!(s && typeof s.unlock_at === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(s.unlock_at) && s.unlock_at > new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Moscow", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()));
+  const hash = (str) => {
+    let x = 2166136261;
+    for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619); }
+    return x >>> 0;
+  };
+  const enc = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const dec = (s) => {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    return new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
+  };
+
+  // Создание элементов без innerHTML: чужой текст всегда попадает как текст
+  // Убираем артефакты старых пустых значений, которые раньше склеивались как "nullnull...".
+  const cleanDisplayText = (value, fallback = "") => {
+    if (typeof value !== "string") return fallback;
+    const cleaned = value.replace(/(?:null){2,}/gi, "").trim();
+    return cleaned || fallback;
+  };
+
+  const h = (tag, props = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (v === true) el.setAttribute(k, "");
+      else if (v !== false && v != null) el.setAttribute(k, v);
+    }
+    kids.flat().forEach((c) => { if (c != null && c !== false) el.append(c); });
+    return el;
+  };
+
+  let toastTimer = null;
+  const toast = (msg) => {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 4200);
+  };
+
+  /* ---------- Счётчик ---------- */
+  const since = parseDay(CFG.START_DATE || "2026-11-03");
+  $("since").textContent = "Мы вместе с " + fmtShort(CFG.START_DATE || "2026-11-03");
+  const tick = () => {
+    const ms = Math.max(0, Date.now() - since.getTime());
+    const days = Math.floor(ms / 864e5);
+    $("days").textContent = days;
+    $("daysWord").textContent = plural(days, ["день", "дня", "дней"]);
+    $("detail").textContent = "и " + (Math.floor(ms / 36e5) % 24) + " ч " + (Math.floor(ms / 6e4) % 60) + " мин";
+  };
+  tick();
+  setInterval(tick, 15000);
+
+  /* ---------- Звёздный фон ---------- */
+  const cv = $("bg");
+  const ctx = cv.getContext("2d");
+  let dots = [], cw = 0, ch = 0, shootingStar = null, nextShootingStar = 0;
+  const initCanvas = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = window.innerWidth; ch = window.innerHeight;
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(170, Math.round(cw * ch / 7000));
+    dots = Array.from({ length: n }, () => ({
+      x: Math.random() * cw, y: Math.random() * ch,
+      r: Math.random() * 1.2 + 0.3, a: Math.random() * 0.5 + 0.35,
+      s: Math.random() * 1.5 + 0.5, p: Math.random() * 6.28
+    }));
+  };
+  const drawAurora = (t) => {
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    const bands = [
+      { y: .25, amp: 34, speed: .13, hue: "rgba(67, 190, 173," },
+      { y: .34, amp: 27, speed: -.10, hue: "rgba(91, 117, 218," },
+      { y: .42, amp: 20, speed: .08, hue: "rgba(139, 94, 190," }
+    ];
+    for (const band of bands) {
+      const drift = reduce ? 0 : t * band.speed;
+      const y = ch * band.y + Math.sin(drift + band.y * 9) * band.amp;
+      const glow = ctx.createLinearGradient(0, y - 95, 0, y + 110);
+      glow.addColorStop(0, band.hue + "0)");
+      glow.addColorStop(.42, band.hue + (reduce ? ".035)" : ".055)"));
+      glow.addColorStop(.72, band.hue + ".018)");
+      glow.addColorStop(1, band.hue + "0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.moveTo(-20, y);
+      ctx.bezierCurveTo(cw * .22, y - 65 + Math.sin(drift) * 22, cw * .68, y + 65 + Math.cos(drift) * 18, cw + 20, y - 8);
+      ctx.lineTo(cw + 20, y + 85);
+      ctx.bezierCurveTo(cw * .62, y + 145, cw * .25, y + 18, -20, y + 90);
+      ctx.closePath();
+      ctx.fill();
+    }
+    const haze = ctx.createRadialGradient(cw * .52, ch * .38, 0, cw * .52, ch * .38, Math.max(cw, ch) * .62);
+    haze.addColorStop(0, "rgba(39, 93, 116, .075)");
+    haze.addColorStop(.55, "rgba(48, 54, 112, .035)");
+    haze.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = haze;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.restore();
+  };
+  const drawBg = (ts) => {
+    ctx.clearRect(0, 0, cw, ch);
+    const t = ts / 1000;
+    drawAurora(t);
+    if (!reduce && !shootingStar && ts > nextShootingStar) {
+      shootingStar = { x: cw * (.18 + Math.random() * .64), y: ch * (.08 + Math.random() * .34), age: 0, length: 105 + Math.random() * 85, speed: 520 + Math.random() * 260 };
+      nextShootingStar = ts + 9000 + Math.random() * 15000;
+    }
+    if (shootingStar) {
+      const q = shootingStar;
+      q.age += reduce ? 0 : 1 / 60;
+      const progress = q.age * q.speed / q.length;
+      const x = q.x + progress * q.length * .72;
+      const y = q.y + progress * q.length * .42;
+      const fade = Math.max(0, 1 - q.age / .42);
+      if (fade > 0) {
+        ctx.save();
+        ctx.globalAlpha = fade * .72;
+        ctx.lineWidth = 1.5;
+        const trail = ctx.createLinearGradient(x - q.length * .72, y - q.length * .42, x, y);
+        trail.addColorStop(0, "rgba(255,255,255,0)");
+        trail.addColorStop(1, "rgba(220,242,255,.95)");
+        ctx.strokeStyle = trail;
+        ctx.shadowColor = "rgba(190,225,255,.8)";
+        ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.moveTo(x - q.length * .72, y - q.length * .42); ctx.lineTo(x, y); ctx.stroke();
+        ctx.restore();
+      } else shootingStar = null;
+    }
+    for (const d of dots) {
+      ctx.globalAlpha = reduce ? d.a : d.a * (0.65 + 0.35 * Math.sin(t * d.s + d.p));
+      ctx.fillStyle = d.r > 1.1 ? "#ffe9c9" : "#ffffff";
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, 6.283);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(drawBg);
+  };
+  initCanvas();
+  if (reduce) drawBg(0); else requestAnimationFrame(drawBg);
+  let lastW = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    initCanvas();
+    if (reduce) drawBg(0);
+  });
+
+  /* ---------- Дрейфующие звёзды ---------- */
+  const field = $("field");
+  const bodies = new Map();
+  let privateStars = [];
+  const COLORS = ["#e8efff", "#fff3e8"];
+  const EDGE = 30;
+  let fw = 0, fh = 0, loaded = false, lastTs = 0;
+
+  const measure = () => {
+    const r = field.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    fw = r.width; fh = r.height;
+    for (const b of bodies.values()) {
+      b.x = Math.min(Math.max(b.x, EDGE), Math.max(EDGE, fw - EDGE));
+      b.y = Math.min(Math.max(b.y, EDGE), Math.max(EDGE, fh - EDGE));
+      place(b);
+    }
+  };
+  const place = (b) => { b.el.style.transform = "translate3d(" + b.x.toFixed(1) + "px," + b.y.toFixed(1) + "px,0)"; };
+
+  const createBody = (s, born) => {
+    const isFirst = s.id === "first";
+    const hs = hash(s.id);
+    const dateValue = typeof s.happened_on === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.happened_on)
+      ? s.happened_on : (isFirst ? FIRST.date : "");
+    const dateLabel = dateValue
+      ? dateValue.slice(8, 10) + "." + dateValue.slice(5, 7) + "." + dateValue.slice(2, 4)
+      : "";
+    const el = h("button", { class: "star" + (isFirst ? " first" : "") + (born ? " born" : "") + (isLocked(s) ? " locked-star" : ""), type: "button", "aria-label": (isLocked(s) ? "Запечатанная звезда" : (s.title || "Воспоминание")) + ", " + dateLabel },
+      h("i", { "aria-hidden": "true" }),
+      h("span", { class: "star-date", "aria-hidden": "true", text: dateLabel })
+    );
+    if (!isFirst) {
+      if (s.is_private) {
+        el.style.setProperty("--star-color", "#c7a6ff");
+        el.style.setProperty("--star-glow", "rgba(170, 125, 255, .78)");
+      } else if (s.star_type === "gold") {
+        el.style.setProperty("--star-color", "#ffd58a");
+        el.style.setProperty("--star-glow", "rgba(255, 190, 92, .68)");
+      } else {
+        el.style.setProperty("--star-color", "#e8efff");
+        el.style.setProperty("--star-glow", "rgba(190, 215, 255, .48)");
+      }
+    }
+    el.style.setProperty("--d", ((hs % 36) / 10).toFixed(1) + "s");
+    const b = {
+      id: s.id, el, data: s, hold: false,
+      x: EDGE + Math.random() * Math.max(1, fw - 2 * EDGE),
+      y: EDGE + Math.random() * Math.max(1, fh - 2 * EDGE),
+      a: Math.random() * 6.283,
+      v: (isFirst ? 5 : 7) + Math.random() * 9
+    };
+    const stop = () => { b.hold = true; };
+    const go = () => { b.hold = el.matches(":hover"); };
+    el.addEventListener("pointerenter", stop);
+    el.addEventListener("pointerdown", stop);
+    el.addEventListener("pointerup", go);
+    el.addEventListener("pointercancel", go);
+    el.addEventListener("pointerleave", () => { b.hold = false; });
+    el.addEventListener("click", () => showView(b.data));
+    field.append(el);
+    bodies.set(s.id, b);
+    place(b);
+    return b;
+  };
+
+  const step = (ts) => {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0);
+    lastTs = ts;
+    if (!dlg.open && fw > 0) {
+      for (const b of bodies.values()) {
+        if (b.hold) continue;
+        b.a += (Math.random() - 0.5) * 0.7 * dt;
+        b.x += Math.cos(b.a) * b.v * dt;
+        b.y += Math.sin(b.a) * b.v * dt;
+        if (b.x < EDGE) { b.x = EDGE; b.a = Math.PI - b.a; }
+        else if (b.x > fw - EDGE) { b.x = fw - EDGE; b.a = Math.PI - b.a; }
+        if (b.y < EDGE) { b.y = EDGE; b.a = -b.a; }
+        else if (b.y > fh - EDGE) { b.y = fh - EDGE; b.a = -b.a; }
+        place(b);
+      }
+    }
+    requestAnimationFrame(step);
+  };
+
+  const syncStars = (incoming) => {
+    privateStars = isMember ? incoming.filter((s) => s.is_private) : [];
+    const list = incoming.filter((s) => !s.is_private);
+    const ids = new Set(list.map((s) => s.id));
+    for (const [id, b] of [...bodies]) {
+      if (id !== "first" && !ids.has(id)) { b.el.remove(); bodies.delete(id); }
+    }
+    for (const s of list) {
+      const b = bodies.get(s.id);
+      if (b) {
+        b.data = s;
+        b.el.classList.toggle("locked-star", isLocked(s));
+        const isFirst = s.id === "first";
+        b.el.classList.toggle("first", isFirst);
+        b.el.style.setProperty("--star-color", isFirst ? "#ffd58a" : (s.is_private ? "#c7a6ff" : (s.star_type === "gold" ? "#ffd58a" : "#e8efff")));
+        b.el.style.setProperty("--star-glow", isFirst || s.is_private || s.star_type === "gold" ? (s.is_private && !isFirst ? "rgba(170, 125, 255, .78)" : "rgba(255, 190, 92, .68)") : "rgba(190, 215, 255, .48)");
+        const dateValue = typeof s.happened_on === "string" ? s.happened_on : "";
+        const dateLabel = /^\d{4}-\d{2}-\d{2}$/.test(dateValue)
+          ? dateValue.slice(8, 10) + "." + dateValue.slice(5, 7) + "." + dateValue.slice(2, 4)
+          : "";
+        b.el.setAttribute("aria-label", (s.title || "Воспоминание") + ", " + dateLabel);
+        const marker = b.el.querySelector(".star-date");
+        if (marker) marker.textContent = dateLabel;
+      } else createBody(s, loaded);
+    }
+    loaded = true;
+  };
+
+  if (typeof ResizeObserver === "function") new ResizeObserver(measure).observe(field);
+
+  /* ---------- Окно с карточкой ---------- */
+  const dlg = $("dlg");
+  let mode = "view";
+  const setDlg = (m, ...nodes) => {
+    mode = m;
+    dlg.replaceChildren(...nodes);
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  };
+  const closeBtn = () => h("button", { class: "close", type: "button", "aria-label": "Закрыть", onclick: () => dlg.close() }, "×");
+  dlg.addEventListener("click", (e) => {
+    if (mode !== "view") return;
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+
+  const ERR = {
+    no_telegram: "Телеграм ещё не подключён к твоему профилю.",
+    wait: "Код уже отправлен. Подожди полминуты и запроси ещё раз.",
+    expired: "Код устарел. Запроси новый.",
+    too_many: "Слишком много попыток. Запроси новый код.",
+    telegram_failed: "Телеграм не принял сообщение. Проверь, что ты нажал(а) Start у бота.",
+    not_found: "Такой звезды уже нет."
+  };
+  const errText = (x) => {
+    if (x && x.error === "wrong_code") return "Неверный код. Осталось попыток: " + x.left + ".";
+    if (x && ERR[x.error]) return ERR[x.error];
+    if (x && typeof x.message === "string" && x.expected) return x.message;
+    return "Не получилось. Проверь интернет и попробуй ещё раз.";
+  };
+
+  const isVideoPath = (path) => /\.(mp4|mov|m4v|webm)$/i.test(String(path || ""));
+  const attachMedia = async (box, path, alt) => {
+    try {
+      const { data, error } = await sb.functions.invoke("get-star-photo", { body: { path } });
+      if (error || !data || !data.url) return;
+      if (isVideoPath(path)) {
+        const video = h("video", { controls: true, playsinline: true, preload: "metadata", "aria-label": alt });
+        video.autoplay = false;
+        video.defaultMuted = false;
+        video.muted = false;
+        video.volume = 1;
+        video.addEventListener("loadedmetadata", () => video.pause(), { once: true });
+        video.src = data.url;
+        box.append(video);
+      } else {
+        const img = new Image();
+        img.alt = alt;
+        img.onload = () => box.append(img);
+        img.src = data.url;
+      }
+    } catch (_) { /* медиа просто не покажется */ }
+  };
+
+  async function openMessagesPanel() {
+    const panel = h("section", { class: "admin-access" });
+    const title = h("h3", { text: "Сообщения пользователям" });
+    const intro = h("p", { class: "comment-empty", text: "Выбери человека здесь, а само сообщение отправляй уже в Telegram-боте. Можно писать текстом, записывать голосовые и видеокружочки, отправлять фото, видео, документы и геолокацию. Бот доставит сообщения выбранному пользователю." });
+    const search = h("input", { type: "text", placeholder: "Поиск по имени, ID или username…" });
+    search.style.margin = "8px 0 12px";
+    const select = h("select", {});
+    select.style.cssText = "width:100%;padding:13px;border:1px solid rgba(180,202,238,.16);border-radius:13px;background:#050b16;color:#f3f6ff;font:inherit;margin-bottom:12px";
+    const detail = h("p", { class: "comment-empty", text: "Загружаем пользователей…" });
+    const error = h("p", { class: "err", role: "alert" });
+    const send = h("button", { class: "btn primary", type: "button" }, "Выбрать и перейти в Telegram");
+    const refreshUsers = h("button", { class: "btn", type: "button" }, "Обновить список");
+    panel.append(title, intro, search, select, detail, error, h("div", { class: "row" }, send, refreshUsers));
+    const users = [];
+    const renderUsers = () => {
+      const term = search.value.trim().toLowerCase();
+      const filtered = users.filter(u => [u.display_name, u.username, String(u.telegram_user_id)].some(v => String(v || "").toLowerCase().includes(term)));
+      const previous = select.value;
+      select.replaceChildren();
+      for (const u of filtered) {
+        const opt = h("option", { value: String(u.telegram_user_id) },
+          (u.display_name || "Пользователь") + " · " + u.telegram_user_id + (u.username ? " · @" + u.username : ""));
+        select.append(opt);
+      }
+      if (filtered.some(u => String(u.telegram_user_id) === previous)) select.value = previous;
+      detail.textContent = filtered.length ? "Найдено: " + filtered.length + ". После выбора получатель будет закреплён, пока ты не выберешь другого или не отправишь /cancel боту." : "Пользователи не найдены.";
+      send.disabled = !filtered.length;
+    };
+    const loadUsers = async () => {
+      refreshUsers.disabled = true; error.textContent = "";
+      try {
+        await telegramCall("enable-guest-registration");
+        const r = await telegramCall("message-users-list");
+        users.splice(0, users.length, ...(r.users || []));
+        renderUsers();
+      } catch (e) {
+        const detailText = e?.context?.body?.error || e?.message || "Не удалось загрузить пользователей.";
+        error.textContent = detailText === "another_webhook_configured"
+          ? "У бота уже настроен другой webhook. Его нельзя безопасно заменить автоматически."
+          : detailText === "webhook_setup_failed"
+            ? "Не удалось включить учёт гостей через Telegram. Попробуй ещё раз позже."
+            : (e.message || "Не удалось загрузить пользователей.");
+      }
+      finally { refreshUsers.disabled = false; }
+    };
+    search.addEventListener("input", renderUsers);
+    refreshUsers.addEventListener("click", loadUsers);
+    send.addEventListener("click", async () => {
+      error.textContent = "";
+      const target = Number(select.value);
+      if (!target) { error.textContent = "Сначала выбери пользователя."; return; }
+      send.disabled = true; refreshUsers.disabled = true;
+      try {
+        const result = await telegramCall("message-target-select", { target_user_id: target });
+        const botUrl = "https://t.me/ourstarrysky_bot?start=compose";
+        const tgApp = window.Telegram?.WebApp;
+        if (tgApp && typeof tgApp.openTelegramLink === "function") {
+          tgApp.openTelegramLink(botUrl);
+        } else {
+          window.open(botUrl, "_blank", "noopener");
+        }
+        toast("Получатель выбран: " + (result.display_name || target) + ". Продолжай в чате с ботом.");
+      } catch (e) {
+        error.textContent = e.message || "Не удалось выбрать получателя.";
+      } finally { send.disabled = false; refreshUsers.disabled = false; }
+    });
+    setDlg("messages", closeBtn(), panel);
+    await loadUsers();
+  }
+
+  async function telegramCall(action, payload = {}) {
+    if (!telegramInitData) throw new Error("Открой приложение через Telegram, чтобы использовать комментарии.");
+    const { data, error } = await sb.functions.invoke("telegram-gateway", {
+      body: { action, initData: telegramInitData, ...payload }
+    });
+    if (error) throw error;
+    if (!data || !data.ok) throw new Error(data?.error || "Не удалось выполнить действие.");
+    return data;
+  }
+
+  function commentsPanel(s) {
+    const first = s.id === "first";
+    const panel = h("section", { class: "comments" },
+      h("h3", { text: "Комментарии" })
+    );
+    const list = h("div", { class: "comment-list" },
+      h("p", { class: "comment-empty", text: "Загружаем комментарии…" })
+    );
+    const input = h("textarea", { rows: "3", maxlength: "1200", placeholder: "Оставить комментарий…" });
+    const send = h("button", { class: "btn primary", type: "button" }, "Отправить");
+    const error = h("p", { class: "err", role: "alert" });
+    const form = h("div", { class: "comment-form" },
+      h("label", {}, "Твой комментарий"), input, send, error
+    );
+    panel.append(list, form);
+    const target = first ? { is_first: true } : { star_id: s.id, is_first: false };
+    const bannedPeoplePanel = h("div", { class: "comment-list" });
+    const loadBannedPeople = async () => {
+      const result = await telegramCall("comment-bans-list", {});
+      bannedPeoplePanel.replaceChildren();
+      if (!result.bans || !result.bans.length) {
+        bannedPeoplePanel.append(h("p", { class: "comment-empty", text: "Сейчас нет пользователей с запретом на комментарии." }));
+        return;
+      }
+      for (const person of result.bans) {
+        const row = h("article", { class: "banned-user" },
+          h("div", { class: "banned-user-copy" },
+            h("strong", { text: cleanDisplayText(person.author_name, "Гость Telegram") }),
+            h("small", { text: "Доступ к комментариям ограничен" })
+          )
+        );
+        const restore = h("button", { class: "restore-access", type: "button" }, "Вернуть доступ");
+        restore.addEventListener("click", async () => {
+          if (!window.confirm("Вернуть возможность комментировать пользователю «" + cleanDisplayText(person.author_name, "Гость Telegram") + "»?")) return;
+          restore.disabled = true;
+          try {
+            await telegramCall("comment-unban", { telegram_user_id: person.telegram_user_id });
+            await loadBannedPeople();
+            await refresh();
+          } catch (e) {
+            error.textContent = e.message || "Не удалось вернуть доступ.";
+            restore.disabled = false;
+          }
+        });
+        row.append(restore);
+        bannedPeoplePanel.append(row);
+      }
+    };
+    const adminAccess = h("section", { class: "admin-access" },
+      h("h3", { text: "Управление доступом к комментариям" }),
+      h("p", { class: "comment-empty", text: "Здесь можно вернуть доступ, даже если комментарий, через который был установлен запрет, уже удалён." }),
+      bannedPeoplePanel
+    );
+    panel.append(adminAccess);
+    const refresh = async () => {
+      try {
+        const result = await telegramCall("comments-list", target);
+        const canBan = result.can_ban === true;
+        adminAccess.hidden = !canBan;
+        if (canBan) await loadBannedPeople();
+        if (result.viewer_banned) {
+          input.disabled = true;
+          send.disabled = true;
+          input.placeholder = "Возможность комментировать ограничена.";
+          error.textContent = "Ты не можешь оставлять комментарии. Обратись к администратору.";
+        } else {
+          input.disabled = false;
+          send.disabled = false;
+          input.placeholder = "Оставить комментарий…";
+          if (error.textContent.includes("не можешь оставлять")) error.textContent = "";
+        }
+        list.replaceChildren();
+        if (!result.comments.length) {
+          list.append(h("p", { class: "comment-empty", text: "Пока нет комментариев. Будь первым!" }));
+          return;
+        }
+        for (const item of result.comments) {
+          const card = h("article", { class: "comment" },
+            h("strong", { text: cleanDisplayText(item.author_name, "Гость Telegram") }),
+            h("p", { text: cleanDisplayText(item.body) })
+          );
+          if (item.can_delete) {
+            const remove = h("button", { class: "comment-delete", type: "button" }, "Удалить комментарий");
+            remove.addEventListener("click", async () => {
+              if (!window.confirm("Удалить этот комментарий?")) return;
+              remove.disabled = true;
+              try {
+                await telegramCall("comment-delete", { ...target, comment_id: item.id });
+                await refresh();
+              } catch (e) {
+                error.textContent = e.message || "Не удалось удалить комментарий.";
+              } finally {
+                remove.disabled = false;
+              }
+            });
+            card.append(remove);
+          }
+          if (canBan) {
+            const ban = h("button", {
+              class: item.is_banned ? "comment-ban-action is-banned" : "comment-ban-action",
+              type: "button"
+            }, item.is_banned ? "✓  Вернуть доступ" : "⊘  Запретить комментарии");
+            ban.addEventListener("click", async () => {
+              const action = item.is_banned ? "снять запрет на комментарии для" : "запретить комментарии";
+              if (!window.confirm("Подтвердить: " + action + " пользователя «" + cleanDisplayText(item.author_name, "Гость Telegram") + "»?")) return;
+              ban.disabled = true;
+              try {
+                await telegramCall("comment-ban", { ...target, comment_id: item.id, banned: !item.is_banned });
+                await refresh();
+              } catch (e) {
+                error.textContent = e.message || "Не удалось изменить запрет.";
+              } finally {
+                ban.disabled = false;
+              }
+            });
+            card.append(ban);
+          }
+          list.append(card);
+        }
+      } catch (_) {
+        list.replaceChildren(h("p", { class: "comment-empty", text: "Не удалось загрузить комментарии." }));
+      }
+    };
+    send.addEventListener("click", async () => {
+      const body = input.value.trim();
+      if (!body) { error.textContent = "Напиши комментарий."; return; }
+      send.disabled = true;
+      error.textContent = "";
+      try {
+        await telegramCall("comment-create", { ...target, body });
+        input.value = "";
+        await refresh();
+      } catch (e) {
+        error.textContent = e.message === "commenting_blocked"
+          ? "Тебе запрещено оставлять комментарии."
+          : (e.message || "Не удалось отправить комментарий.");
+      } finally { send.disabled = false; }
+    });
+    refresh();
+    return panel;
+  }
+
+  function showView(s) {
+    if (isLocked(s)) { toast("Эта звезда откроется " + fmtFull(s.unlock_at) + "."); return; }
+    const isFirst = s.id === "first";
+    // Защита от null/пустых значений, которые могут прийти из старых записей БД.
+    const title = cleanDisplayText(s.title, isFirst ? cleanDisplayText(FIRST.title, "Всё началось") : "Воспоминание");
+    const date = typeof s.happened_on === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.happened_on)
+      ? s.happened_on : (isFirst ? (FIRST.date || CFG.START_DATE || "2026-11-03") : "");
+    const body = cleanDisplayText(s.body);
+    const photo = h("div", { class: "card-photo" });
+    const ownerControls = isMember && !isFirst
+      ? h("div", { class: "row" },
+          h("button", { class: "btn", type: "button", onclick: () => showForm(s) }, "Изменить"),
+          h("button", { class: "btn danger", type: "button", onclick: () => showDelete(s) }, "Удалить"))
+      : null;
+    setDlg("view",
+      closeBtn(),
+      h("p", { class: "card-date", text: date ? fmtFull(date) : "" }),
+      h("h2", { class: "card-title", id: "dlgTitle", text: title }),
+      photo,
+      body ? h("p", { class: "card-text", text: body }) : null,
+      cleanDisplayText(s.author_name) ? h("p", { class: "card-author", text: "Автор: " + cleanDisplayText(s.author_name) }) : null,
+      telegramInitData ? commentsPanel(s) : null,
+      ownerControls
+    );
+    if (s.photo_path) attachMedia(photo, s.photo_path, title);
+  }
+
+
+  /* ---------- Дополнительные разделы неба ---------- */
+  const publicMemories = () => [...bodies.values()].map((b) => b.data).filter((s) => s && !s.is_private && !isLocked(s) && (s.id !== "first" ? true : s.id === "first"));
+  const openRandomStar = () => {
+    const items = publicMemories();
+    if (!items.length) { toast("Пока нет открытых звёзд."); return; }
+    showView(items[Math.floor(Math.random() * items.length)]);
+  };
+
+  const svgEl=(tag,attrs={})=>{const el=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;};
+  function openConstellations() {
+    const items=publicMemories().filter(s=>s && s.happened_on);
+    const groups=new Map();
+    items.forEach(s=>{
+      const year=String(s.happened_on).slice(0,4);
+      if(!groups.has(year))groups.set(year,[]);
+      groups.get(year).push(s);
+    });
+    const panel=h("section",{class:"sky-panel"},
+      h("p",{class:"sky-panel-intro",text:"Каждое созвездие — отдельная глава вашей истории. Линии соединяют реальные открытые звёзды, а нажатие на точку открывает воспоминание."})
+    );
+    if(!items.length)panel.append(h("p",{class:"comment-empty",text:"Пока небо ждёт первых открытых воспоминаний."}));
+    const palettes=[["#f7d99c","rgba(247,217,156,.55)"],["#b9d5ff","rgba(150,190,255,.55)"],["#d6b8ff","rgba(190,150,255,.55)"],["#a9e6dc","rgba(120,220,200,.5)"]];
+    [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([year,group],index)=>{
+      const points=group.slice().sort((a,b)=>String(a.happened_on).localeCompare(String(b.happened_on))).slice(0,12);
+      const coords=points.map((_,i)=>{
+        const angle=-Math.PI/2+(i/Math.max(1,points.length))*Math.PI*2;
+        const radius=points.length===1?0:points.length===2?34:42+(i%2)*12;
+        return {x:100+Math.cos(angle)*radius,y:68+Math.sin(angle)*radius*.72};
+      });
+      const color=palettes[index%palettes.length];
+      const svg=svgEl("svg",{class:"constellation-art",viewBox:"0 0 200 136",role:"img","aria-label":"Схема созвездия "+year});
+      const defs=svgEl("defs");
+      const grad=svgEl("radialGradient",{id:"constellationGlow"+index});
+      grad.append(svgEl("stop",{offset:"0%","stop-color":color[0],"stop-opacity":".9"}),svgEl("stop",{offset:"100%","stop-color":color[0],"stop-opacity":"0"}));
+      defs.append(grad);svg.append(defs);
+      for(let i=1;i<coords.length;i++){
+        const a=coords[i-1],b=coords[i];
+        svg.append(svgEl("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:color[0],"stroke-opacity":".45","stroke-width":"1"}));
+      }
+      if(coords.length>2)svg.append(svgEl("line",{x1:coords[coords.length-1].x,y1:coords[coords.length-1].y,x2:coords[0].x,y2:coords[0].y,stroke:color[0],"stroke-opacity":".22","stroke-width":".8","stroke-dasharray":"2 4"}));
+      coords.forEach((p,i)=>{
+        svg.append(svgEl("circle",{cx:p.x,cy:p.y,r:9,fill:"url(#constellationGlow"+index+")",opacity:".5"}));
+        svg.append(svgEl("circle",{cx:p.x,cy:p.y,r:i===0?2.7:1.9,fill:color[0]}));
+      });
+      const info=h("div",{class:"constellation-info"},
+        h("h3",{text:"Глава "+year}),
+        h("p",{text:group.length+" "+plural(group.length,["воспоминание","воспоминания","воспоминаний"])+" · созвездие открытых звёзд"}),
+        h("div",{class:"constellation-points"})
+      );
+      const chips=info.querySelector(".constellation-points");
+      points.forEach(s=>chips.append(h("button",{type:"button",onclick:()=>showView(s)},cleanDisplayText(s.title,"Воспоминание"))));
+      panel.append(h("article",{class:"constellation-card"},svg,info));
+    });
+    setDlg("constellations",closeBtn(),h("p",{class:"delete-kicker",text:"Карта открытых воспоминаний"}),h("h2",{class:"card-title",id:"dlgTitle",text:"Созвездия"}),panel);
+  }
+
+  function openCalendar(year=new Date().getFullYear(),month=new Date().getMonth()) {
+    const items=publicMemories();
+    const panel=h("section",{class:"sky-panel"});
+    const head=h("div",{class:"calendar-head"});
+    const prev=h("button",{class:"btn",type:"button"},"‹");
+    const next=h("button",{class:"btn",type:"button"},"›");
+    const label=h("strong",{});
+    head.append(prev,label,next);
+    const grid=h("div",{class:"calendar-grid"});
+    const entries=h("div",{class:"calendar-entries"});
+    panel.append(h("p",{class:"sky-panel-intro",text:"Выбери день, чтобы увидеть открытые воспоминания этой даты."}),head,grid,entries);
+    const render=()=>{
+      label.textContent=new Date(year,month,1).toLocaleDateString("ru-RU",{month:"long",year:"numeric"});
+      grid.replaceChildren();entries.replaceChildren();
+      ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].forEach(d=>grid.append(h("span",{class:"calendar-weekday",text:d})));
+      const first=(new Date(year,month,1).getDay()+6)%7;
+      const count=new Date(year,month+1,0).getDate();
+      for(let i=0;i<first;i++)grid.append(h("span",{}));
+      for(let day=1;day<=count;day++){
+        const key=year+"-"+String(month+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+        const found=items.filter(s=>s.happened_on===key);
+        const b=h("button",{class:"calendar-day"+(found.length?" has-stars":""),type:"button"},String(day));
+        if(found.length)b.append(h("i",{}));
+        b.addEventListener("click",()=>{
+          entries.replaceChildren();
+          if(!found.length){entries.append(h("p",{class:"comment-empty",text:"В этот день открытых воспоминаний нет."}));return;}
+          found.forEach(s=>entries.append(h("button",{class:"calendar-entry",type:"button",onclick:()=>showView(s)},cleanDisplayText(s.title,"Воспоминание"))));
+        });
+        grid.append(b);
+      }
+    };
+    prev.addEventListener("click",()=>{month--;if(month<0){month=11;year--;}render();});
+    next.addEventListener("click",()=>{month++;if(month>11){month=0;year++;}render();});
+    render();
+    setDlg("calendar",closeBtn(),h("p",{class:"delete-kicker",text:"Даты открытых воспоминаний"}),h("h2",{class:"card-title",id:"dlgTitle",text:"Небесный календарь"}),panel);
+  }
+
+  function openPrivateStars() {
+    if(!isMember || !session){toast("Это пространство доступно только владельцам неба.");return;}
+    const screen=$("privateScreen");
+    const field=$("privateField");
+    field.replaceChildren();
+    $("app").hidden=true;
+    screen.hidden=false;
+    if(!privateStars.length){
+      field.append(h("p",{class:"private-empty",text:"Пока здесь тихо. Когда вы сохраните личное воспоминание, оно появится среди этих звёзд."}));
+      return;
+    }
+    const stars=privateStars.slice().sort((a,b)=>String(a.happened_on||"").localeCompare(String(b.happened_on||"")));
+    const width=field.clientWidth||window.innerWidth;
+    const height=field.clientHeight||Math.max(320,window.innerHeight-260);
+    const goldenAngle=2.399963229728653;
+    stars.forEach((s,index)=>{
+      const dateValue=typeof s.happened_on==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s.happened_on)?s.happened_on:"";
+      const dateLabel=dateValue?dateValue.slice(8,10)+"."+dateValue.slice(5,7)+"."+dateValue.slice(2,4):"";
+      const locked=isLocked(s);
+      const star=h("button",{class:"star secret-star"+(locked?" locked-star":""),type:"button","aria-label":(locked?"Запечатанная звезда":cleanDisplayText(s.title,"Скрытое воспоминание"))+(dateLabel?", "+dateLabel:"")},
+        h("i",{"aria-hidden":"true"}),
+        h("span",{class:"star-date","aria-hidden":"true",text:dateLabel})
+      );
+      const radius=Math.sqrt((index+.65)/Math.max(1,stars.length))*Math.min(width*.43,height*.39);
+      const angle=index*goldenAngle;
+      star.style.left=((width/2+Math.cos(angle)*radius)/width*100).toFixed(2)+"%";
+      star.style.top=((height/2+Math.sin(angle)*radius)/height*100).toFixed(2)+"%";
+      star.style.setProperty("--d",((hash(s.id)%36)/10).toFixed(1)+"s");
+      star.style.setProperty("--float-delay",(-((hash(s.id)%80)/10)).toFixed(1)+"s");
+      star.style.animationDuration=(7+(hash(s.id)%60)/10).toFixed(1)+"s";
+      star.addEventListener("click",()=>showView(s));
+      field.append(star);
+    });
+  }
+  function closePrivateStars(){
+    $("privateScreen").hidden=true;
+    $("app").hidden=false;
+    requestAnimationFrame(() => measure());
+  }
+
+  const compress = async (file, max = 1600) => {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k);
+      c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("photo"))), "image/jpeg", 0.82));
+    } finally { URL.revokeObjectURL(url); }
+  };
+
+  function showForm(s) {
+    const editing = !!s;
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Moscow", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    const iDate = h("input", { id: "f-date", type: "date", required: true, max: today, value: editing ? s.happened_on : today });
+    const iUnlock = h("input", { id: "f-unlock", type: "date", min: today, value: editing && s.unlock_at ? s.unlock_at : "" });
+    const iTitle = h("input", { id: "f-title", type: "text", maxlength: "80", required: true, autocomplete: "off", placeholder: "Например, наш первый вечер", value: editing ? s.title : "" });
+    const iBody = h("textarea", { id: "f-body", rows: "4", maxlength: "4000", placeholder: "Что тогда было? Что запомнилось?" });
+    iBody.value = editing ? (s.body || "") : "";
+    const iFile = h("input", { id: "f-photo", class: "memory-file-input", type: "file", accept: "image/*,video/mp4,video/quicktime,video/webm" });
+    const iRm = h("input", { id: "f-rm", type: "checkbox" });
+    const iPrivate = h("input", { id: "f-private", type: "checkbox" });
+    iPrivate.checked = editing ? !!s.is_private : false;
+    const iType = h("select", { id: "f-type" },
+      h("option", { value: "silver" }, "Серебряная"),
+      h("option", { value: "gold" }, "Золотая"));
+    iType.value = editing ? (s.star_type || "silver") : "silver";
+    const preview = h("div", { class: "memory-preview", "aria-live": "polite" });
+    const fileNote = h("p", { class: "memory-hint", text: "JPG, PNG, WEBP или видео MP4. Максимум 50 МБ." });
+    const pickLabel = h("label", { class: "memory-upload-pick", for: "f-photo" },
+      h("span", { text: "＋" }),
+      h("span", {},
+        h("strong", { text: "Выбрать фото или видео" }),
+        h("small", { text: "Можно прикрепить один файл к воспоминанию" })
+      )
+    );
+    const removeCurrent = editing && s.photo_path
+      ? h("label", { class: "memory-remove" }, iRm, "Удалить прикреплённый файл")
+      : null;
+    let previewUrl = null;
+    const clearPreviewUrl = () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+    };
+    if (editing && s.photo_path) {
+      preview.append(h("p", { class: "memory-preview-note", text: "Сейчас прикреплено:" }));
+      attachMedia(preview, s.photo_path, "Текущий файл");
+    }
+    iFile.addEventListener("change", () => {
+      clearPreviewUrl();
+      preview.replaceChildren();
+      if (removeCurrent) iRm.checked = false;
+      const file = iFile.files && iFile.files[0];
+      if (!file) {
+        if (editing && s.photo_path && !iRm.checked) {
+          preview.append(h("p", { class: "memory-preview-note", text: "Сейчас прикреплено:" }));
+          attachMedia(preview, s.photo_path, "Текущий файл");
+        }
+        return;
+      }
+      const extension = file.name.split(".").pop().toLowerCase();
+      const imageFile = file.type.startsWith("image/") || ["jpg", "jpeg", "png", "webp", "heic", "heif"].includes(extension);
+      const videoFile = file.type.startsWith("video/") || ["mp4", "mov", "m4v", "webm"].includes(extension);
+      if (!imageFile && !videoFile) {
+        iFile.value = "";
+        err.textContent = "Выбери изображение или видео MP4, MOV, WEBM.";
+        return;
+      }
+      if (file.size > 50 * 1024 * 1024) {
+        iFile.value = "";
+        err.textContent = "Файл слишком большой. Максимальный размер — 50 МБ.";
+        return;
+      }
+      err.textContent = "";
+      previewUrl = URL.createObjectURL(file);
+      const media = file.type.startsWith("video/") || videoFile
+        ? h("video", { controls: true, playsinline: true, preload: "metadata" })
+        : h("img", { alt: "Предпросмотр выбранного файла" });
+      if (media.tagName === "VIDEO") {
+        media.autoplay = false;
+        media.defaultMuted = false;
+        media.muted = false;
+        media.volume = 1;
+        media.addEventListener("loadedmetadata", () => media.pause(), { once: true });
+      }
+      media.src = previewUrl;
+      preview.append(media, h("p", { class: "memory-preview-note", text: file.name + " · " + (file.size / 1024 / 1024).toFixed(1) + " МБ" }));
+    });
+    if (removeCurrent) {
+      iRm.addEventListener("change", () => {
+        if (iRm.checked && !iFile.files.length) preview.replaceChildren();
+        else if (!iFile.files.length && s.photo_path) {
+          preview.replaceChildren(h("p", { class: "memory-preview-note", text: "Сейчас прикреплено:" }));
+          attachMedia(preview, s.photo_path, "Текущий файл");
+        }
+      });
+    }
+
+    const err = h("p", { class: "err", role: "alert" });
+    const save = h("button", { class: "btn primary", type: "submit" }, editing ? "Сохранить изменения" : "✦  Зажечь звезду");
+
+    const onSubmit = async (e) => {
+      e.preventDefault();
+      save.disabled = true;
+      err.textContent = "";
+      try {
+        if (!iDate.value) { const x = new Error("Укажи дату воспоминания."); x.expected = true; throw x; }
+        if (iDate.value > today) { const x = new Error("Нельзя создавать воспоминание на будущую дату. Выбери сегодня или прошедший день."); x.expected = true; throw x; }
+        const title = iTitle.value.trim();
+        if (!title) { const x = new Error("Напиши заголовок."); x.expected = true; throw x; }
+        let photo_path = editing ? s.photo_path : null;
+        if (iRm.checked) photo_path = null;
+        const file = iFile.files && iFile.files[0];
+        if (file) {
+          let blob = file;
+          let extension = file.name.split(".").pop().toLowerCase();
+          let contentType = file.type;
+          if (file.type.startsWith("image/")) {
+            blob = await compress(file);
+            extension = "jpg";
+            contentType = "image/jpeg";
+          }
+          const path = session.user.id + "/" + crypto.randomUUID() + "." + extension;
+          const up = await sb.storage.from("photos").upload(path, blob, { contentType, upsert: false });
+          if (up.error) throw up.error;
+          photo_path = path;
+        }
+        const row = {
+          title, body: iBody.value.trim(), happened_on: iDate.value, photo_path,
+          is_private: iPrivate.checked, star_type: iType.value, unlock_at: iUnlock.value || null
+        };
+        if (editing) {
+          const r = await sb.from("stars").update(row).eq("id", s.id);
+          if (r.error) throw r.error;
+        } else {
+          row.author_name = people[session.user.id] || null;
+          const r = await sb.from("stars").insert(row).select().single();
+          if (r.error) throw r.error;
+          try {
+            const notice = await sb.functions.invoke("telegram-gateway", {
+              body: { action: "star-created-notify", initData: telegramInitData, star_id: r.data.id }
+            });
+            if (notice.error || !notice.data?.ok) console.warn("Star notification result:", notice.error || notice.data);
+          } catch (noticeError) { console.warn("Star notification failed:", noticeError); }
+        }
+        try { await loadStars(); } catch (_) { /* сохранение уже выполнено */ }
+        clearPreviewUrl();
+        dlg.close();
+        toast(editing ? "Изменения сохранены" : "Новая звезда на небе");
+      } catch (x) {
+        err.textContent = errText(x);
+        save.disabled = false;
+      }
+    };
+
+    const dateHint = h("p", { class: "memory-hint date-hint", text: "Можно выбрать только сегодняшний или прошедший день. Будущие даты недоступны." });
+
+    const form = h("form", { class: "memory-form", onsubmit: onSubmit },
+      h("h2", { class: "card-title", id: "dlgTitle", text: editing ? "Изменить воспоминание" : "Новое воспоминание" }),
+      h("p", { class: "memory-intro", text: editing ? "Обнови детали — всё важное останется на своём месте." : "Сохрани момент, к которому захочется однажды вернуться." }),
+      h("section", { class: "memory-section" },
+        h("h3", { class: "memory-section-title" }, h("span", { text: "01" }), "Детали воспоминания"),
+        h("div", { class: "memory-grid" },
+          h("div", { class: "memory-field" }, h("label", { for: "f-date", text: "Дата воспоминания" }), iDate, dateHint),
+          h("div", { class: "memory-field" }, h("label", { for: "f-type", text: "Цвет звезды" }), iType),
+          h("div", { class: "memory-field full" }, h("label", { for: "f-unlock", text: "Открыть воспоминание (необязательно)" }), iUnlock, h("p", { class: "memory-hint", text: "До выбранной даты звезда будет запечатана. После даты воспоминание откроется автоматически." })),
+          h("div", { class: "memory-field full" }, h("label", { for: "f-title", text: "Название" }), iTitle),
+          h("div", { class: "memory-field full" }, h("label", { for: "f-body", text: "История" }), iBody,
+            h("p", { class: "memory-hint", text: "Можно оставить пустым или написать до 4000 символов." }))
+        )
+      ),
+      h("section", { class: "memory-section" },
+        h("h3", { class: "memory-section-title" }, h("span", { text: "02" }), "Фото или видео"),
+        h("div", { class: "memory-upload" }, iFile, pickLabel, preview, fileNote, removeCurrent)
+      ),
+      h("section", { class: "memory-section" },
+        h("h3", { class: "memory-section-title" }, h("span", { text: "03" }), "Видимость"),
+        h("label", { class: "memory-toggle", for: "f-private" },
+          iPrivate,
+          h("span", { class: "memory-toggle-copy" },
+            h("b", { text: "Личное воспоминание" }),
+            h("small", { text: "Видно только двум администраторам" })
+          )
+        )
+      ),
+      err,
+      h("div", { class: "row memory-actions" },
+        save,
+        h("button", { class: "btn", type: "button", onclick: () => (editing ? showView(s) : dlg.close()) }, "Отмена"))
+    );
+    dlg.addEventListener("close", clearPreviewUrl, { once: true });
+    setDlg("form", closeBtn(), form);
+    if (!reduce) {
+      requestAnimationFrame(() => {
+        const firstInput = form.querySelector("#f-title");
+        if (firstInput) firstInput.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  const api = async (body) => {
+    const { data, error } = await sb.functions.invoke("delete-star", { body });
+    if (error) throw error;
+    return data || { ok: false };
+  };
+
+  function showDelete(s) {
+    const err = h("p", { class: "err", role: "alert" });
+    const send = h("button", { class: "btn danger", type: "button" }, "Получить код");
+    send.addEventListener("click", async () => {
+      send.disabled = true;
+      err.textContent = "";
+      try {
+        const r = await api({ action: "request", star_id: s.id });
+        if (!r.ok) throw r;
+        askCode(s);
+      } catch (x) {
+        err.textContent = errText(x);
+        send.disabled = false;
+      }
+    });
+    setDlg("form",
+      closeBtn(),
+      h("div", { class: "delete-panel" },
+        h("p", { class: "delete-kicker", text: "Управление воспоминанием" }),
+        h("h2", { class: "card-title", id: "dlgTitle", text: "Удалить звезду?" }),
+        h("div", { class: "delete-warning" },
+          h("span", { class: "delete-symbol", text: "!" }),
+          h("div", {},
+            h("b", { text: cleanDisplayText(s.title, "Это воспоминание") }),
+            h("p", { text: "Звезда исчезнет с неба. После подтверждения восстановить её будет нельзя." })
+          )
+        ),
+        h("p", { class: "card-text", text: "Для защиты мы отправим одноразовый код подтверждения в твой Telegram. Второй администратор также получит уведомление об удалении." }),
+        err,
+        h("div", { class: "delete-actions" },
+          send,
+          h("button", { class: "btn", type: "button", onclick: () => showView(s) }, "Отмена"))
+      )
+    );
+  }
+
+  function askCode(s) {
+    const iCode = h("input", { id: "f-code", class: "verify-code", type: "text", inputmode: "numeric", autocomplete: "one-time-code", maxlength: "6", placeholder: "••••••" });
+    const err = h("p", { class: "err", role: "alert" });
+    const del = h("button", { class: "btn danger", type: "submit" }, "Удалить навсегда");
+    const onSubmit = async (e) => {
+      e.preventDefault();
+      del.disabled = true;
+      err.textContent = "";
+      try {
+        const r = await api({ action: "confirm", star_id: s.id, code: iCode.value });
+        if (!r.ok) throw r;
+        try { await loadStars(); } catch (_) { /* удаление уже подтверждено сервером */ }
+        dlg.close();
+        if (r.notification_sent) {
+          toast(r.media_error ? "Звезда удалена. Уведомление отправлено, но медиафайл не удалось приложить." : "Звезда удалена. Уведомления отправлены обоим администраторам.");
+        } else if (r.no_other_admin_chat) {
+          toast("Звезда удалена, но у второго администратора не привязан Telegram.");
+        } else if (r.notification_delivered_to > 0) {
+          toast("Звезда удалена. Уведомление доставлено не всем администраторам.");
+        } else {
+          toast("Звезда удалена, но уведомление не доставлено. Проверь Telegram второго администратора.");
+        }
+      } catch (x) {
+        err.textContent = errText(x);
+        del.disabled = false;
+      }
+    };
+    setDlg("form",
+      closeBtn(),
+      h("form", { onsubmit: onSubmit },
+        h("p", { class: "delete-kicker", text: "Последний шаг" }),
+        h("h2", { class: "card-title", id: "dlgTitle", text: "Подтверди удаление" }),
+        h("p", { class: "card-text", text: "Код пришёл тебе в Telegram. Он действует 10 минут." }),
+        h("label", { for: "f-code" }, "Одноразовый код"),
+        iCode,
+        err,
+        h("div", { class: "row" }, del, h("button", { class: "btn", type: "button", onclick: () => showView(s) }, "Отмена")))
+    );
+    iCode.focus();
+  }
+
+  $("addBtn").addEventListener("click", () => showForm(null));
+  $("messagesBtn").addEventListener("click", openMessagesPanel);
+  $("randomStarBtn").addEventListener("click", openRandomStar);
+  $("constellationsBtn").addEventListener("click", openConstellations);
+  $("calendarBtn").addEventListener("click", () => openCalendar());
+  $("privateStarsBtn").addEventListener("click", openPrivateStars);
+  $("privateBackBtn").addEventListener("click", closePrivateStars);
+
+  /* ---------- База и вход ---------- */
+  const configured = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/ВСТАВЬ/.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON_KEY));
+  const sb = configured && window.supabase
+    ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } })
+    : null;
+
+  let session = null, isGuest = false, isMember = false, people = {}, channel = null, reloadTimer = null, started = false;
+  let telegramInitData = "";
+  let isHusband = false;
+
+  const showGate = (msg) => {
+    $("app").hidden = true;
+    $("gate").hidden = false;
+    if (msg) $("gateMsg").textContent = msg;
+  };
+
+  async function loadStars() {
+    const columns = session
+      ? "*"
+      : "id,author_name,title,body,happened_on,photo_path,created_at,star_type,unlock_at";
+    const { data, error } = await sb.from("stars").select(columns)
+      .order("happened_on", { ascending: true }).order("created_at", { ascending: true });
+    if (error) { toast("Не получилось загрузить звёзды. Проверь интернет."); return; }
+    syncStars(data || []);
+  }
+
+  const scheduleReload = () => {
+    clearTimeout(reloadTimer);
+    reloadTimer = setTimeout(loadStars, 300);
+  };
+
+  async function start() {
+    $("gate").hidden = true;
+    $("app").hidden = false;
+    $("dock").hidden = !isMember;
+    $("messagesBtn").hidden = !isHusband;
+    $("privateStarsBtn").hidden = !isMember;
+    await new Promise((r) => requestAnimationFrame(r));
+    measure();
+    if (!bodies.has("first")) {
+      createBody({ id: "first", title: FIRST.title, happened_on: FIRST.date, body: FIRST.text, author_name: null, photo_path: null }, false);
+    }
+    if (!started) { started = true; requestAnimationFrame(step); }
+    if (isMember) {
+      try {
+        const r = await sb.from("people").select("user_id,name");
+        people = Object.fromEntries((r.data || []).map((p) => [p.user_id, p.name]));
+      } catch (_) { /* имена не критичны */ }
+    } else {
+      people = {};
+    }
+    await loadStars();
+    if (!channel) {
+      channel = sb.channel("stars-live")
+        .on("postgres_changes", { event: "*", schema: "public", table: "stars" }, scheduleReload)
+        .subscribe();
+    }
+  }
+
+  const setSession = async (s) => {
+    if (!s && isGuest && !session) return;
+    const same = session && s && session.user.id === s.user.id;
+    session = s;
+    isGuest = false;
+    if (same) return;
+    if (!s) {
+      if (channel) { sb.removeChannel(channel); channel = null; }
+      isMember = false;
+      showGate();
+      return;
+    }
+    const { data: member } = await sb.from("people").select("user_id").eq("user_id", s.user.id).maybeSingle();
+    isMember = !!member;
+    if (!isMember) {
+      await sb.auth.signOut();
+      showGate("Этот аккаунт не входит в число владельцев нашего неба.");
+      return;
+    }
+    start();
+  };
+
+  async function boot() {
+    if (!configured) { showGate("Сайт ещё не подключён к базе. Открой SETUP.md и вставь ключи в config.js."); return; }
+    if (!sb) { showGate("Не загрузилась библиотека для связи с базой. Проверь интернет и обнови страницу."); return; }
+
+    // Ненавязчиво устанавливаем кнопку запуска Mini App в меню бота.
+    sb.functions.invoke("telegram-gateway", { body: { action: "configure-menu" } }).catch(() => {});
+    const tgApp = window.Telegram && window.Telegram.WebApp;
+    if (tgApp && typeof tgApp.initData === "string" && tgApp.initData.length) {
+      try {
+        tgApp.ready();
+        tgApp.expand();
+        const applyTelegramViewport = () => {
+          const height = Number(tgApp.viewportHeight || tgApp.viewportStableHeight || 0);
+          if (height > 0) document.documentElement.style.setProperty("--tg-viewport-height", height + "px");
+        };
+        applyTelegramViewport();
+        if (typeof tgApp.onEvent === "function") tgApp.onEvent("viewportChanged", applyTelegramViewport);
+        // На поддерживаемых версиях Telegram скрываем верхнюю панель Mini App.
+        if (typeof tgApp.requestFullscreen === "function") {
+          try { await tgApp.requestFullscreen(); } catch (_) { /* fallback: expanded mode */ }
+        }
+        telegramInitData = tgApp.initData;
+        isHusband = Number(tgApp.initDataUnsafe?.user?.id) === 1403987284;
+        const { data: identity, error: identityError } = await sb.functions.invoke("telegram-gateway", {
+          body: { action: "bootstrap", initData: telegramInitData }
+        });
+        if (identityError || !identity || !identity.ok) throw new Error(identity?.error || "Не удалось проверить Telegram.");
+        if (identity.role === "admin") {
+          // При token_hash Supabase принимает только token_hash и type.
+          const { data: authData, error: authError } = await sb.auth.verifyOtp({
+            token_hash: identity.token_hash,
+            type: "magiclink"
+          });
+          if (authError || !authData.session) throw authError || new Error("Не удалось войти как администратор.");
+          await setSession(authData.session);
+          if (!started) await start();
+        } else {
+          const { data: current } = await sb.auth.getSession();
+          if (current.session) await sb.auth.signOut();
+          session = null;
+          isGuest = true;
+          isMember = false;
+          await start();
+        }
+        sb.auth.onAuthStateChange((_ev, nextSession) => setSession(nextSession));
+        document.addEventListener("visibilitychange", () => { if (!document.hidden && (session || isGuest)) loadStars(); });
+        return;
+      } catch (e) {
+        telegramInitData = "";
+        showGate("Не удалось войти через Telegram. Закрой приложение и открой его снова. " + (e.message || ""));
+        return;
+      }
+    }
+
+    const m = location.hash.match(/^#in=(.+)$/);
+    if (m) {
+      try {
+        const c = JSON.parse(dec(m[1]));
+        await sb.auth.signInWithPassword({ email: c.e, password: c.p });
+      } catch (_) { /* покажем обычный вход */ }
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    // Вне Telegram приложение открывается автоматически как гость.
+    // Администраторские права выдаются только после серверной проверки Telegram initData + chat_id.
+    const { data } = await sb.auth.getSession();
+    if (data.session) await sb.auth.signOut();
+    session = null;
+    isGuest = true;
+    isMember = false;
+    await start();
+    sb.auth.onAuthStateChange((_ev, s) => setSession(s));
+
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && (session || isGuest)) loadStars(); });
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
+
 <body>
 <div class="sky" aria-hidden="true"></div>
 <canvas id="bg" aria-hidden="true"></canvas>
