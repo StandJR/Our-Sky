@@ -1737,6 +1737,22 @@ textarea { resize: vertical; }
           if (authError || !authData.session) throw authError || new Error("Не удалось войти как администратор.");
           await setSession(authData.session);
           if (!started) await start();
+        } else if (identity.role === "pending") {
+          const { data: current } = await sb.auth.getSession();
+          if (current.session) await sb.auth.signOut();
+          session = null;
+          isGuest = false;
+          isMember = false;
+          showGate("Заявка на доступ отправлена мужу. Пока он её не одобрит, пользоваться «Нашим небом» нельзя. Бот пришлёт сообщение, когда доступ будет открыт.");
+          return;
+        } else if (identity.role === "banned" || identity.role === "denied") {
+          const { data: current } = await sb.auth.getSession();
+          if (current.session) await sb.auth.signOut();
+          session = null;
+          isGuest = false;
+          isMember = false;
+          showGate("Доступ к «Нашему небу» закрыт. Если считаешь это ошибкой, свяжись с владельцем.");
+          return;
         } else {
           const { data: current } = await sb.auth.getSession();
           if (current.session) await sb.auth.signOut();
@@ -3099,6 +3115,22 @@ textarea { resize: vertical; }
           if (authError || !authData.session) throw authError || new Error("Не удалось войти как администратор.");
           await setSession(authData.session);
           if (!started) await start();
+        } else if (identity.role === "pending") {
+          const { data: current } = await sb.auth.getSession();
+          if (current.session) await sb.auth.signOut();
+          session = null;
+          isGuest = false;
+          isMember = false;
+          showGate("Заявка на доступ отправлена мужу. Пока он её не одобрит, пользоваться «Нашим небом» нельзя. Бот пришлёт сообщение, когда доступ будет открыт.");
+          return;
+        } else if (identity.role === "banned" || identity.role === "denied") {
+          const { data: current } = await sb.auth.getSession();
+          if (current.session) await sb.auth.signOut();
+          session = null;
+          isGuest = false;
+          isMember = false;
+          showGate("Доступ к «Нашему небу» закрыт. Если считаешь это ошибкой, свяжись с владельцем.");
+          return;
         } else {
           const { data: current } = await sb.auth.getSession();
           if (current.session) await sb.auth.signOut();
